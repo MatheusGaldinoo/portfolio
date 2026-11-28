@@ -10,11 +10,10 @@
   align-items: center }
 
 .navigation a { font-weight: 400;
+  text-decoration: none;
   min-height: 48px;
   display: flex;
   align-items: center }
-
-.navigation a:hover { color: var(--orange) }
 
 .nav-caption { display: none }
 
@@ -44,7 +43,7 @@
 
 .site-header { position: absolute;
   inset: 0 0 auto;
-  background: linear-gradient(rgba(0, 0, 0, .55), transparent);
+  background: linear-gradient(rgba(0, 0, 0, .71), transparent);
   border: 0;
   color: var(--white) }
 
@@ -55,8 +54,6 @@
 
 .navigation a { font-size: var(--type-body)}
 
-.navigation a:hover { color: var(--orange) }
-
 @media(max-width:767px) { .navbar { min-height: 64px } }
 
 @media(max-width:767px) { .navigation.is-open { background: var(--surface-1-85);
@@ -66,9 +63,5 @@
 
 @media(max-width:767px) { .navigation a { font-size: var(--type-body)} }
 
-.site-header .navigation a:hover { color: var(--orange);
-  text-decoration: none }
-
-.site-header .navigation a:focus-visible { color: var(--orange);
-  text-decoration: underline;
-  text-underline-offset: 6px }
+.site-header .navigation a:hover,
+.site-header .navigation a:focus-visible { color: var(--orange) }
