@@ -1,18 +1,16 @@
-import { BeeThereProject } from '../components/BeeThereProject';
-import { projects } from '../content/pt-BR/projects';
+import type { CSSProperties } from 'react';
+import { beethere, projects } from '../content/pt-BR/projects';
 import { ProjectCard } from '../components/ProjectCard';
 
-export function FeaturedProjects() {
-  const twinpulse = projects.find(project => project.id === 'twinpulse')!;
-  const visibleProjects = projects.filter(project => project.id !== 'twinpulse');
+const featuredProjects = [...projects, beethere];
 
+export function FeaturedProjects() {
   return (
-    <section id="projetos" className="featured-projects" aria-label="Projetos">
+    <section id="projetos" className="featured-projects" aria-labelledby="projetos-titulo">
       <div className="container">
-        <div className="project-list">
-          {visibleProjects.map(project => <ProjectCard key={project.id} project={project}/>)}
-          <BeeThereProject/>
-          <ProjectCard project={twinpulse}/>
+        <h2 id="projetos-titulo" className="projects-heading">Projetos</h2>
+        <div className="project-list" style={{ '--project-count': featuredProjects.length } as CSSProperties}>
+          {featuredProjects.map(project => <ProjectCard key={project.id} project={project}/>)}
         </div>
       </div>
     </section>

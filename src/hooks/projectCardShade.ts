@@ -7,12 +7,8 @@ gsap.registerPlugin(ScrollTrigger);
 export function attachProjectCardShade(root: HTMLElement) {
   const context = gsap.context(() => {
     const cards = gsap.utils.toArray<HTMLElement>('.project-list > *', root);
-    const sectionAfterList = cards.at(-1)?.closest('section')?.nextElementSibling;
-    const incomingAfterList = sectionAfterList instanceof HTMLElement ? sectionAfterList : null;
-
     cards.forEach((card, index) => {
-      // O último card é encoberto pela seção seguinte, não por outro projeto.
-      const incoming = cards[index + 1] ?? incomingAfterList;
+      const incoming = cards[index + 1];
       if (!incoming) return;
 
       const shade = { value: 0 };

@@ -165,12 +165,6 @@
 
 .project-twinpulse .project-visual { width: 100% }
 
-.project-whatsapp .tech-list img[src$="langgraph.svg"] { filter: brightness(0) invert(1) }
-
-.project-whatsapp .tech-list img[src$="ollama.svg"] { filter: brightness(0) invert(1) }
-
-.project-whatsapp .project-description { color: var(--white) }
-
 .project-twinpulse .project-grid { display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 5%;

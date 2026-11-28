@@ -1,256 +1,141 @@
 .featured-projects {
   width: 100%;
   background: var(--navy);
-  padding-bottom: clamp(96px, 12vw, 168px);
+  padding-bottom: clamp(48px, 6vw, 88px);
 }
 
-.featured-projects>.container {
-  width: min(calc(100% - 2 * clamp(12px, 3vw, 48px)), 1480px);
+.projects-heading {
+  padding-top: clamp(40px, 6vw, 80px);
+  color: var(--white);
+  font: 500 clamp(36px, 5vw, 72px)/1.05 var(--font-heading);
+  letter-spacing: -.045em;
 }
 
-.featured-projects>.container>.project-list {
+.project-list {
   display: grid;
-  grid-auto-rows: auto;
   gap: clamp(24px, 4vw, 56px);
-  background: var(--navy);
-  padding-top: 0;
-  padding-bottom: 0;
+  padding-top: clamp(24px, 4vw, 48px);
 }
 
-/* A altura natural do BeeThere é aplicada a todos os cards. */
-/* Elementos com o mesmo papel compartilham tamanho e espaçamento em todos os cards. */
-.featured-projects .project-title,
-.featured-projects #beethere .project-title {
+.project-list > .project {
+  --project-muted: color-mix(in srgb, var(--ink) 74%, var(--white));
+  --project-line: color-mix(in srgb, var(--ink) 20%, var(--white));
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: clamp(24px, 5svh, 52px) clamp(28px, 4vw, 60px);
+  border: 1px solid var(--project-line);
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--ink);
+  overflow: clip;
+}
+
+.project-grid {
+  display: grid;
+  height: 100%;
+  gap: 24px;
+}
+
+.project-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  max-width: 88ch;
+}
+
+.project-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   font-size: var(--type-heading);
 }
 
-.featured-projects .project-status,
-.featured-projects #beethere .project-status {
-  font-size: var(--type-body);
+.project-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 
-.featured-projects .project .project-description,
-.featured-projects .project:not(#whatsapp) .project-description,
-.featured-projects #beethere .project-description {
+.project-status {
   margin-top: 12px;
+  color: var(--project-muted);
+  font-weight: 500;
 }
 
-.featured-projects .contributions,
-.featured-projects .project .contributions,
-.featured-projects .project:not(#whatsapp) .contributions,
-.featured-projects #beethere .contributions,
-.featured-projects #beethere .campus-bullets {
-  margin-top: 24px;
+.project-description {
+  margin-top: 12px;
+  color: var(--project-muted);
 }
 
-.featured-projects .contributions ul,
-.featured-projects #beethere .campus-bullets {
-  font-size: var(--type-body);
-  margin-block: 0;
+.project .contributions { margin-block: 24px }
+
+.project .contributions ul {
+  list-style: disc;
+  margin: 0;
+  padding-inline-start: 22px;
 }
 
-.featured-projects .contributions li+li,
-.featured-projects #beethere .campus-bullets li+li {
-  margin-top: 10px;
+.project .contributions li + li { margin-top: 10px }
+.project .contributions li::marker { color: var(--orange) }
+
+.project-copy > .tech-list {
+  width: fit-content;
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--project-line);
+  gap: 14px 20px;
 }
 
-.featured-projects .project .project-copy>.tech-list,
-.featured-projects #beethere>div:first-child>.tech-list {
-  margin-top: 0;
-  padding-top: 20px;
+.project-copy > .tech-list li { font-weight: 600 }
+
+.project-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
 }
 
-.featured-projects .project-list>* {
-  padding: clamp(28px, 4vw, 60px);
-  border: 1px solid var(--light-line);
-  border-radius: 20px;
-  overflow: clip;
-  height: var(--project-card-height, auto);
-  box-shadow: 0 -8px 24px -14px color-mix(in srgb, var(--white) 12%, transparent), 0 18px 36px -12px color-mix(in srgb, var(--navy) 72%, transparent);
-  transition: transform 0.55s ease, box-shadow 0.55s ease;
+.project-visual .phone-mockup.iphone-mockup {
+  width: min(100%, clamp(185px, 26svh, 258px));
+  max-height: none;
+  margin-inline: auto;
 }
 
-.featured-projects .project-list>* .project-grid,
-.featured-projects .project-list>* .teajudo-grid,
-.featured-projects .project-list .beethere-project article#beethere {
-  height: 100%;
-  min-height: 0;
-}
+.project-visual .laptop-frame { width: min(100%, 560px) }
 
-.featured-projects .project-whatsapp .project-copy,
-.featured-projects #beethere>div:first-child {
-  min-height: 0;
-}
-
-/* Mídias acompanham a altura disponível sem ultrapassar o card. */
 @media (min-width: 768px) {
-
-  /* Uma única medida de texto: a coluna do Trading Bot. */
-  .featured-projects .project .project-grid,
-  .featured-projects .teajudo-grid,
-  .featured-projects article#beethere {
-    grid-template-columns: minmax(0, 1.85fr) minmax(0, .65fr);
+  .project-list { grid-template-rows: repeat(var(--project-count), 1fr) }
+  .project-list > .project { min-height: min(76svh, 48rem) }
+  .has-media .project-grid {
+    grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
     gap: 5%;
-  }
-
-  .featured-projects .project-visual,
-  .featured-projects .teajudo-presentation,
-  .featured-projects #beethere>.phone-mockup.iphone-mockup {
-    align-self: stretch;
-    height: 100%;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .featured-projects .phone-mockup.iphone-mockup,
-  .featured-projects #beethere>.phone-mockup.iphone-mockup {
-    height: min(600px, calc(100% - 16px));
-    width: auto;
-    max-width: min(100%, 360px);
-    aspect-ratio: 9 / 18;
-  }
-
-  .featured-projects .teajudo-presentation .video-frame {
-    width: min(100%, 520px);
-    max-width: 100%;
-    margin-inline: auto;
-  }
-
-  .featured-projects .project-twinpulse .project-visual .photo,
-  .featured-projects .project-twinpulse .project-visual .laptop-frame {
-    width: min(100%, 440px);
-    max-height: calc(100% - 16px);
-  }
-
-  .featured-projects .project-twinpulse .laptop-frame,
-  .featured-projects .project-twinpulse .laptop-mockup,
-  .featured-projects .project-twinpulse .laptop-screen,
-  .featured-projects .project-twinpulse .laptop-display {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .featured-projects .project-twinpulse .laptop-display {
-    overflow: hidden;
-  }
-
-  .featured-projects .project-twinpulse .laptop-display img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-  }
-
-  .featured-projects .project-twinpulse .project-visual .photo img {
-    width: 100%;
-    height: auto;
-    max-height: 100%;
-    object-fit: contain;
   }
 }
 
 @media (max-width: 767px) {
-
-  .featured-projects .project-status,
-  .featured-projects #beethere .project-status {
-    font-size: var(--type-small);
-  }
-
-  .featured-projects .project .project-copy>.tech-list,
-  .featured-projects #beethere>div:first-child>.tech-list {
-    padding-top: 14px;
-  }
-
-  .featured-projects .project-visual,
-  .featured-projects .teajudo-presentation {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 0;
-  }
-
-  .featured-projects .phone-mockup.iphone-mockup,
-  .featured-projects #beethere>.phone-mockup.iphone-mockup {
-    height: clamp(360px, 92vw, 480px);
-    width: auto;
-    max-width: min(100%, 300px);
-    aspect-ratio: 9 / 18;
-  }
-
-  .featured-projects .project-whatsapp .project-grid,
-  .featured-projects .teajudo-grid,
-  .featured-projects #beethere {
-    gap: 20px;
-  }
-
-  .featured-projects .project-list>* {
+  .project-list > .project {
     padding: 24px clamp(14px, 4vw, 24px);
+    border-radius: 14px;
   }
 
-  .featured-projects .project-copy,
-  .featured-projects #beethere>div:first-child {
-    padding-bottom: 116px;
-  }
-}
-
-.featured-projects .project-list>*::before {
-  content: none;
-}
-
-/* TwinPulse com tema creme, o mesmo fundo da identidade. */
-.featured-projects .project-twinpulse {
-  --project-ground: var(--white);
-  --project-ink: #142449;
-  --color-muted: #142449;
-  --color-line: #14244944;
-  background: var(--white) !important;
-  color: #142449 !important;
-  border-color: #14244924 !important;
-  box-shadow: 0 -8px 24px -14px rgba(20, 36, 73, 0.14), 0 18px 36px -12px rgba(0, 0, 0, 0.55);
-}
-
-.featured-projects .project-twinpulse .project-title {
-  color: #142449;
-}
-
-.featured-projects .project-twinpulse .project-status {
-  color: var(--orange);
-}
-
-.featured-projects .project-twinpulse .project-description {
-  color: #142449cc;
-}
-
-.featured-projects .project-twinpulse .contributions {
-  color: #142449;
-}
-
-.featured-projects .project-twinpulse .contributions li::marker {
-  color: var(--orange);
-}
-
-.featured-projects .project-twinpulse .tech-list {
-  border-top-color: #14244933;
-}
-
-.featured-projects .project-twinpulse .tech-list li {
-  color: #142449;
-}
-
-/* Subtítulos dos projetos em laranja */
-.featured-projects .project-status {
-  color: var(--orange) !important;
-}
-
-.featured-projects .project-list>*:first-child {
-  margin-top: clamp(8vh, 12svh, 16svh);
+  .project-title { gap: 12px }
+  .project-logo { width: 40px; height: 40px }
+  .project-status { font-size: var(--type-small) }
+  .project-visual .phone-mockup.iphone-mockup { width: min(66%, 210px) }
 }
 
 /* Empilhamento: cada card para um pouco mais abaixo, deixando ver a borda anterior. */
 @media (prefers-reduced-motion: no-preference) {
-  .featured-projects .project-list>* {
+  /* Uma última linha dá ao card final o mesmo ponto de parada dos anteriores. */
+  .featured-projects .project-list[data-stack]::after {
+    content: '';
+    height: clamp(9rem, 24svh, 17rem);
+  }
+
+  .featured-projects .project-list[data-stack]>* {
     --stack-peek: 10px;
     position: sticky;
     top: calc(14px + var(--stack-index, 0) * var(--stack-peek));
@@ -258,56 +143,51 @@
   }
 
   @media (max-width: 767px) {
-    .featured-projects .project-list>* {
+    .featured-projects .project-list[data-stack]>* {
       --stack-peek: 8px;
       top: calc(10px + var(--stack-index, 0) * var(--stack-peek));
     }
   }
 
-  .featured-projects .project-list>*:nth-child(2) {
+  .featured-projects .project-list[data-stack]>*:nth-child(2) {
     --stack-index: 1;
   }
 
-  .featured-projects .project-list>*:nth-child(3) {
+  .featured-projects .project-list[data-stack]>*:nth-child(3) {
     --stack-index: 2;
   }
 
-  .featured-projects .project-list>*:nth-child(4) {
+  .featured-projects .project-list[data-stack]>*:nth-child(4) {
     --stack-index: 3;
   }
 
-  .featured-projects .project-list>*:nth-child(5) {
+  .featured-projects .project-list[data-stack]>*:nth-child(5) {
     --stack-index: 4;
   }
 
-  .featured-projects .project-list>*:nth-child(n + 6) {
+  .featured-projects .project-list[data-stack]>*:nth-child(n + 6) {
     --stack-index: 5;
   }
 
-  .featured-projects .project-list:has(:focus-visible)>* {
+  .featured-projects .project-list[data-stack]:has(:focus-visible)>* {
     position: relative;
     top: auto;
   }
 
   /* O card ultrapassado recua: a sombra sobe de baixo, onde o próximo o encobre. */
-  .featured-projects .project-list>*::after {
+  .featured-projects .project-list[data-stack]>*::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
     border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(24, 24, 24, .35), rgba(0, 0, 0, .72));
+    background: linear-gradient(180deg, rgb(0 0 0 / .55), rgb(0 0 0 / .88));
     opacity: var(--card-shade, 0);
   }
 }
 
 @media (max-width: 767px) {
-  .featured-projects .project-list>* {
-    padding: 24px clamp(14px, 4vw, 24px);
-    border-radius: 14px;
-  }
-
   .project-list .project-title {
     overflow-wrap: anywhere;
   }
@@ -397,13 +277,14 @@
 
 .closing-headline {
   font-family: var(--font-heading);
-  font-size: var(--type-heading);
-  line-height: 1.2;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.04em;
   margin: 0;
   display: block;
   text-align: center;
-  max-width: 760px;
+  max-width: 64rem;
 }
 
 .closing-headline span,
@@ -464,7 +345,7 @@
   font-size: var(--type-small);
   color: var(--text-1-8);
   text-decoration: none;
-  min-height: 32px;
+  min-height: 44px;
   transition: color 0.18s ease;
 }
 
@@ -501,8 +382,9 @@
   fill: var(--text-1);
   opacity: 0.04;
   font-family: 'Bowlby One SC', sans-serif;
-  font-size: var(--type-display);
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  font-size: 96px;
+  letter-spacing: .02em;
 }
 
 .footer-bottom-bar {
@@ -527,7 +409,8 @@
   }
 
   .closing-headline {
-    font-size: var(--type-heading);
+    width: calc(100% - 32px);
+    font-size: clamp(1.625rem, 8vw, 3.125rem);
   }
 }
 
@@ -545,15 +428,5 @@
 
   .closing-headline em .char {
     color: var(--orange);
-  }
-}
-
-@media (max-width: 767px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  html:has(.project-list[data-touch-scroll]) {
-    scroll-snap-type: y proximity;
-  }
-
-  .project-list>* {
-    scroll-snap-align: start;
   }
 }

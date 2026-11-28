@@ -51,10 +51,6 @@
 
 .featured-projects .tech-list li { color: var(--project-ink) }
 
-.featured-projects .project-whatsapp { --project-ground: var(--chatbot-ground);
-  --project-ink: var(--white);
-  --color-line: #f5f0e644 }
-
 .featured-projects .project-twinpulse { clip-path: none }
 
 .featured-projects { clip-path: none;
@@ -107,8 +103,6 @@
   --color-muted: #142449cc;
   --color-line: #14244933;
   background: var(--project-ground) }
-
-.featured-projects .project-whatsapp { --color-muted: var(--white) }
 
 .featured-projects .project-status { align-self: flex-start;
   width: fit-content;
