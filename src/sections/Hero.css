@@ -122,8 +122,11 @@
 
 @media (max-width: 767px) {
   .hero-full > .photo::after {
-    background: linear-gradient(180deg, rgb(0 0 0 / .82), rgb(0 0 0 / .5));
+    background: linear-gradient(180deg, #000 16%, rgb(0 0 0 / .82) 28%,
+      rgb(0 0 0 / .42) 45%, rgb(0 0 0 / .20) 65%, rgb(0 0 0 / .22));
   }
+
+  .hero-full > .photo img { translate: 0 clamp(96px, 14svh, 116px) }
 
   .hero-full {
     --hero-photo-scale: 1.14;
@@ -131,14 +134,11 @@
     --hero-photo-position: 61.5% center;
   }
 
-  .hero-full::after {
-    background: linear-gradient(121deg, rgb(0 0 0 / .90), rgb(0 0 0 / .85) 24%,
-      rgb(0 0 0 / .76) 36%, rgb(0 0 0 / .51) 42%, rgb(0 0 0 / .21) 49%, transparent 55%);
-    mask-image: linear-gradient(black 29%, rgb(0 0 0 / .9) 42%, rgb(0 0 0 / .3) 66%, transparent 85%);
-  }
+  .hero-full::after { content: none }
 
   .hero-overlay { padding-top: clamp(66px, 9.5svh, 80px) }
-  .hero-full h1 { font-size: clamp(56px, 16.5vw, 64px); margin-bottom: 16px }
-  .hero-description { max-width: min(20ch, 50vw) }
-  .hero-cta { margin-top: 14px }
+  .hero-full h1 { font-size: clamp(50px, 16vw, 64px); margin-bottom: 14px }
+  .hero-description { max-width: 24ch }
+  .hero-cta { margin-top: 16px; padding-inline: 16px; font-size: var(--type-small) }
+  .hero-cta svg { flex-shrink: 0 }
 }
