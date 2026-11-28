@@ -7,7 +7,6 @@ export function ClosingStatement() {
         data-reveal-02="chars"
         data-reveal-from-color="#0D0E0E"
         data-scroll="scrub"
-        style={{ visibility: 'hidden' }}
       >
         <span>Eu pergunto, testo,</span>
         <br />
