@@ -29,8 +29,10 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await expect(page.locator('#projetos article')).toHaveCount(4);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     expect(overflow).toBe(false);
-    if (await page.getByRole('button', { name: 'Menu', exact: true }).isVisible()) await page.getByRole('button', { name: 'Menu', exact: true }).click();
-    await page.getByRole('navigation').getByRole('link', { name: 'Projetos', exact: true }).click();
+    const projectsLink = width < 768
+      ? page.locator('.hero-cta')
+      : page.getByRole('navigation').getByRole('link', { name: 'Projetos', exact: true });
+    await projectsLink.click();
     await expect(page).toHaveURL(/#projetos$/);
     await expect(page.locator('details')).toHaveCount(0);
     await expect(page.locator('#twinpulse .contributions li').first()).toBeVisible();
@@ -41,20 +43,32 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     expect(errors).toEqual([]);
   });
 }
-test('menu mobile: teclado, Escape e seleção de âncora', async ({ page }) => {
+test('mobile usa o CTA sem menu e adapta fotos, cards e fechamento', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const toggle = page.getByRole('button', { name: 'Menu' });
-  await toggle.focus();
+  await expect(page.getByRole('navigation')).toHaveCount(0);
+  const cta = page.locator('.hero-cta');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(cta).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('navigation')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(toggle).toBeFocused();
-  await expect(page.getByRole('navigation')).toBeHidden();
-  await toggle.click();
-  await page.getByRole('navigation').getByRole('link', { name: 'Projetos', exact: true }).click();
-  await expect(page.getByRole('navigation')).toBeHidden();
   await expect(page).toHaveURL(/#projetos$/);
+  await expect(page.locator('.has-media .project-grid > .project-visual:last-child')).toHaveCount(3);
+  const photos = await page.locator('.working-section__background, .recognition-photo .photo').evaluateAll(elements =>
+    elements.map(element => ({
+      width: element.getBoundingClientRect().width,
+      aspectRatio: getComputedStyle(element.parentElement!.matches('.recognition-photo') ? element.parentElement! : element).aspectRatio,
+      fade: getComputedStyle(element, '::after').backgroundImage,
+    }))
+  );
+  expect(photos).toHaveLength(2);
+  expect(photos[0].width).toBe(375);
+  expect(photos[0].fade).toContain('linear-gradient');
+  expect(photos[1]).toEqual(photos[0]);
+  const closing = await page.locator('.closing-statement').boundingBox();
+  expect(closing!.height).toBeLessThan(200);
+  await expect(page.locator('.footer-watermark:visible text')).toHaveText(['MATHEUS', 'GALDINO']);
 });
 test('rolagem é mais longa quanto maior a distância; movimento reduzido salta', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -264,7 +278,7 @@ test('Campus, fotos, contatos e vídeo sob demanda', async ({ page }) => {
  await imagePreview.getByRole('button', { name: 'Fechar visualização' }).click();
  await expect(expand).toBeFocused();
  await expect(page.locator('#contato a').first()).toHaveAttribute('href','mailto:matheus.galdino.souza@ccc.ufcg.edu.br');
- await expect(page.locator('.footer-watermark text')).toHaveCSS('font-family', /Bowlby One SC/);
+ await expect(page.locator('.footer-watermark:visible text').first()).toHaveCSS('font-family', /Bowlby One SC/);
  await expect(page.locator('.motion-control')).toHaveCount(0);
  await expect(page.getByRole('link',{name:/currículo/i})).toHaveCount(0);
  for (const photo of await page.locator('.photo img').all()) { await photo.scrollIntoViewIfNeeded(); await expect.poll(() => photo.evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0), { timeout: 15000 }).toBe(true); }
