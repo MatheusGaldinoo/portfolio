@@ -315,16 +315,66 @@ test('card ultrapassado ganha sombra progressiva', async ({ page }) => {
   const crypto = page.locator('#crypto');
   const shade = () => crypto.evaluate(el => parseFloat(getComputedStyle(el).getPropertyValue('--card-shade')) || 0);
   await expect.poll(shade).toBeLessThan(0.2);
+  const overlap = await crypto.evaluate(card => {
+    const incoming = document.querySelector('#whatsapp')!;
+    return scrollY + incoming.getBoundingClientRect().top -
+      parseFloat(getComputedStyle(card).top) - card.getBoundingClientRect().height;
+  });
+  await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), overlap - 12);
+  await expect.poll(shade).toBe(0);
+  await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), overlap + 20);
+  await expect.poll(shade).toBeGreaterThan(0.03);
   await page.locator('#whatsapp').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
   await expect.poll(shade).toBeGreaterThan(0.9);
   expect(Number(await crypto.evaluate(el => getComputedStyle(el, '::after').opacity))).toBeGreaterThan(0.9);
+
+  await page.locator('#beethere').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  for (const [id, brightness] of [['twinpulse', .35], ['crypto', .5], ['whatsapp', .65], ['beethere', 1]] as const) {
+    await expect.poll(() => page.locator(`#${id}`).evaluate(el =>
+      Number(getComputedStyle(el).filter.match(/brightness\(([^)]+)\)/)?.[1])
+    )).toBeCloseTo(brightness, 1);
+  }
+
+  await page.locator('#crypto').evaluate(el => {
+    const section = el.closest('#projetos')!;
+    window.scrollTo({ top: scrollY + section.getBoundingClientRect().top, behavior: 'instant' });
+  });
+  await expect(page.locator('#twinpulse')).toHaveCSS('filter', 'brightness(1)');
 });
 
-for (const [width, scale] of [[375, '1.14'], [1440, '1.6']] as const) {
+test('laptop mantém a tela e a base alinhadas enquanto a imagem carrega', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  let releaseImage = () => {};
+  const waitForImage = new Promise<void>(resolve => { releaseImage = resolve; });
+  await page.route('**/*15-50-15.png', async route => {
+    await waitForImage;
+    await route.continue();
+  });
+  await page.goto('/#projetos', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => document.fonts.ready);
+  const laptop = page.locator('.laptop-frame');
+  const layout = () => laptop.evaluate(frame => {
+    const screen = frame.querySelector('.laptop-screen')!.getBoundingClientRect();
+    const deck = frame.querySelector('.laptop-deck')!.getBoundingClientRect();
+    return { screenHeight: screen.height, deckOffset: deck.top - screen.bottom, deckHeight: deck.height };
+  });
+  const before = await layout();
+  expect(before.screenHeight).toBeGreaterThan(0);
+  expect(before.deckHeight).toBeGreaterThan(0);
+  expect(before.deckOffset).toBe(0);
+  releaseImage();
+  await laptop.locator('.laptop-display img').evaluate(image => (image as HTMLImageElement).decode());
+  expect(await layout()).toEqual(before);
+});
+
+for (const width of [375, 1440]) {
   test(`retrato mantém o enquadramento em ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/#inicio');
     const portrait = page.locator('#inicio .photo img');
+    const scale = await portrait.evaluate(image => getComputedStyle(image).getPropertyValue('--hero-photo-scale').trim());
+    expect(Number(scale)).toBeGreaterThan(1);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(portrait).toHaveCSS('scale', scale);
     await expect(portrait).toHaveCSS('animation-name', 'none');
