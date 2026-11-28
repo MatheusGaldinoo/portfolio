@@ -36,9 +36,9 @@
 .recognition-photo .photo { aspect-ratio: auto }
 
 .recognition-photo .photo img { object-fit: cover;
-  object-position: center 65% }
+  object-position: center }
 
-@media(max-width:767px) { .recognition-photo { height: 520px } }
+@media(max-width:767px) { .recognition-photo { height: auto; aspect-ratio: 1 } }
 
 @media(min-width:768px) { .recognition-photo { min-height: 0;
     overflow: hidden } }
