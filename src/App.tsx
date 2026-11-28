@@ -22,18 +22,18 @@ export default function App() {
     if (!scopeEl) return;
 
     let cancelled = false;
-    const ctx = gsap.context(() => {}, scopeEl);
+    const motion = gsap.matchMedia();
 
     document.fonts.ready.then(() => {
-      if (cancelled || !main.current) return;
-      ctx.add(() => {
-        textReveal02(main.current!);
-      });
+      if (cancelled) return;
+      motion.add('(prefers-reduced-motion: no-preference)', () => {
+        textReveal02(scopeEl);
+      }, scopeEl);
     });
 
     return () => {
       cancelled = true;
-      ctx.revert();
+      motion.revert();
     };
   }, []);
 
