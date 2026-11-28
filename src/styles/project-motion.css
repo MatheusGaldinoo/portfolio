@@ -24,10 +24,9 @@
   isolation: isolate;
   min-width: 0;
   padding: clamp(24px, 5svh, 52px) clamp(28px, 4vw, 60px);
-  box-shadow: inset 0 0 0 1px var(--project-line);
-  border-radius: 20px;
   background: var(--white);
   color: var(--ink);
+  border-radius: 20px;
   overflow: clip;
 }
 
@@ -140,6 +139,8 @@
     position: sticky;
     top: calc(14px + var(--stack-index, 0) * var(--stack-peek));
     z-index: calc(var(--stack-index, 0) + 1);
+    /* Escurece inclusive os pixels suavizados na borda arredondada. */
+    filter: brightness(calc(1 - var(--card-shade, 0) * .35 - min(var(--card-depth, 0), 2) * .15));
   }
 
   @media (max-width: 767px) {
@@ -180,12 +181,10 @@
     position: absolute;
     inset: 0;
     z-index: 2;
-    border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(180deg, rgb(0 0 0 / .55), rgb(0 0 0 / .88));
+    background: linear-gradient(180deg, transparent, rgb(0 0 0 / .73));
     opacity: var(--card-shade, 0);
   }
-
 }
 
 @media (max-width: 767px) {
@@ -227,30 +226,9 @@
   position: relative;
 }
 
-.video-frame>video,
 .video-frame>.video-poster {
   position: absolute;
   inset: 0;
-  transition: opacity 600ms ease;
-}
-
-.video-frame>video {
-  opacity: 0;
-}
-
-.video-frame.is-ready>video {
-  opacity: 1;
-}
-
-.video-frame.is-ready>.video-poster {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.video-error {
-  padding: 8px;
-  background: var(--navy);
-  color: white;
 }
 
 #trabalho {
