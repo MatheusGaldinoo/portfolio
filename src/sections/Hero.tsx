@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { media } from '../config/media';
 import { Photo } from '../components/Photo';
-import { HeroSignature } from '../components/HeroSignature';
-import { GlassCtaButton } from '../components/GlassCtaButton';
+import { ChevronDown } from 'lucide-react';
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -13,20 +12,18 @@ export function Hero() {
     if (motion.matches || hasSectionAnchor() || window.scrollY > 1) return;
 
     let frame = 0;
-    let delay = 0;
     let cancelled = false;
     const stop = () => {
       cancelled = true;
-      clearTimeout(delay);
       cancelAnimationFrame(frame);
     };
 
     const startPreview = () => {
       if (cancelled || motion.matches || window.scrollY > 1 || hasSectionAnchor()) return;
       const proofStrip = document.getElementById('destaques');
-      const distance = proofStrip
-        ? Math.max(0, proofStrip.getBoundingClientRect().bottom - innerHeight)
-        : Math.min(96, innerHeight * 0.12);
+      if (!proofStrip) return;
+      const distance = proofStrip.getBoundingClientRect().bottom - innerHeight;
+      if (distance <= 0) return;
       const start = performance.now();
       const ease = (progress: number) => (1 - Math.cos(Math.PI * progress)) / 2;
       const animate = (now: number) => {
@@ -40,15 +37,12 @@ export function Hero() {
         window.scrollTo({ top: offset, behavior: 'instant' });
         if (elapsed < 1750) frame = requestAnimationFrame(animate);
       };
-      delay = window.setTimeout(() => {
-        frame = requestAnimationFrame(animate);
-      }, 250);
+      frame = requestAnimationFrame(animate);
     };
 
-    const introAnimations = heroRef.current?.getAnimations({ subtree: true })
-      .filter(animation => animation instanceof CSSAnimation &&
-        ['hero-portrait-zoom', 'sign-hero'].includes(animation.animationName)) ?? [];
-    void Promise.allSettled(introAnimations.map(animation => animation.finished)).then(startPreview);
+    const zoom = heroRef.current?.getAnimations({ subtree: true }).find(animation =>
+      animation instanceof CSSAnimation && animation.animationName === 'hero-portrait-zoom');
+    if (zoom) void zoom.finished.then(startPreview, stop);
 
     const stopOnControl = (event: Event) => {
       if (event.target instanceof Element &&
@@ -86,9 +80,8 @@ export function Hero() {
           <span className="sr-only"> de Souza</span>
         </h1>
         <p className="hero-description">Engenheiro de software e inteligência artificial.</p>
-        <GlassCtaButton href="#projetos" className="hero-cta">Conheça meus projetos</GlassCtaButton>
+        <a className="hero-cta" href="#projetos">Conheça mais sobre mim <ChevronDown size={17} aria-hidden="true" /></a>
       </div>
-      <HeroSignature />
     </section>
   );
 }

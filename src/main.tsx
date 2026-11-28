@@ -1,22 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import '@fontsource-variable/dm-sans';
+import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/bowlby-one-sc/latin-400.css';
 import './styles/globals.css';
 // A ordem dos CSS por componente preserva a cascata do antigo globals.css.
 import './components/Navbar.css';
 import './sections/Hero.css';
 import './components/Photo.css';
-import './components/ProjectCard.css';
 import './components/TechList.css';
 import './sections/Recognition.css';
-import './components/BeeThereProject.css';
 import './components/VideoPlayer.css';
 import './sections/Contact.css';
-import './components/GlassCtaButton.css';
-import './sections/FeaturedProjects.css';
 import './sections/WorkingAtVirtus.css';
-import './components/HeroSignature.css';
 import './components/LaptopMockup.css';
 import './components/PhoneMockup.css';
 import './components/TeAjudoProject.css';

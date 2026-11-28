@@ -7,7 +7,7 @@ export function HeroSignature() {
     <svg className="hero-signature" viewBox="160 105 185 300" aria-label="Rúbrica de Matheus Galdino" role="img">
       <defs>
         <filter id={inkId} colorInterpolationFilters="sRGB">
-          <feFlood floodColor="#0b0b0b" />
+          <feFlood floodColor="#000000" />
           <feComposite in2="SourceAlpha" operator="in" />
         </filter>
         <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="500">

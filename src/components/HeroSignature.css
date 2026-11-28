@@ -1,11 +1,13 @@
 .hero-signature { position: absolute;
   z-index: 2;
-  right: var(--page-gutter);
-  bottom: 36px;
-  width: 104px;
+  left: var(--page-gutter);
+  bottom: 30px;
+  width: clamp(52px, 4.8vw, 74px);
   height: auto;
   transform: rotate(-9deg);
   pointer-events: none }
+
+.hero-signature feFlood { flood-color: var(--white) }
 
 .signature-stroke { stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -15,8 +17,10 @@
     stroke-dashoffset: 0
   } }
 
-@media(max-width:767px) { .hero-signature { width: 72px;
-    bottom: 28px } }
+@media(max-width:767px) {
+  .hero-signature { width: 56px; bottom: 28px }
+  .hero-signature feFlood { flood-color: var(--ink) }
+}
 
 @media(prefers-reduced-motion:reduce) { .signature-stroke { animation: none;
     stroke-dashoffset: 0 } }
