@@ -31,6 +31,10 @@ export function Contact() {
           <svg className="footer-watermark" viewBox="0 0 1000 130" role="presentation">
             <text x="0" y="100" textLength="1000" lengthAdjust="spacingAndGlyphs">MATHEUS GALDINO</text>
           </svg>
+          <svg className="footer-watermark footer-watermark--stacked" viewBox="0 0 520 206" role="presentation">
+            <text x="0" y="90" textLength="520" lengthAdjust="spacingAndGlyphs">MATHEUS</text>
+            <text x="0" y="182" textLength="520" lengthAdjust="spacingAndGlyphs">GALDINO</text>
+          </svg>
         </div>
 
         <div className="footer-bottom-bar">

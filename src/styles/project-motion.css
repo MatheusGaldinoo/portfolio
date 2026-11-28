@@ -343,6 +343,8 @@
   height: auto;
 }
 
+.footer-watermark--stacked { display: none }
+
 .footer-watermark text {
   fill: var(--text-1);
   opacity: 0.04;
@@ -363,6 +365,9 @@
 }
 
 @media (max-width: 767px) {
+  .footer-watermark:not(.footer-watermark--stacked) { display: none }
+  .footer-watermark--stacked { display: block }
+
   .footer-top {
     gap: 16px;
   }
