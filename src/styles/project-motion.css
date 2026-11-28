@@ -185,6 +185,10 @@
     background: linear-gradient(180deg, rgb(0 0 0 / .55), rgb(0 0 0 / .88));
     opacity: var(--card-shade, 0);
   }
+
+  .featured-projects .project-list[data-stack] > .project {
+    border-color: color-mix(in srgb, var(--project-line), var(--ink) calc(var(--card-shade, 0) * 72%));
+  }
 }
 
 @media (max-width: 767px) {
