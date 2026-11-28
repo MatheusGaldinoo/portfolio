@@ -210,35 +210,6 @@
   .project-list .project-title {
     overflow-wrap: anywhere;
   }
-
-  .navbar {
-    position: relative;
-  }
-
-  .navbar .navigation,
-  .navbar .navigation.is-open {
-    position: absolute;
-    inset: 100% 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    width: 100%;
-    margin: 0;
-    padding: 16px 24px;
-    background: var(--navy);
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-8px);
-    transition: opacity 320ms ease, transform 320ms ease, visibility 0s 320ms;
-  }
-
-  .navbar .navigation.is-open {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-    transition-delay: 0s;
-  }
 }
 
 .video-frame {
@@ -410,7 +381,6 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .navbar .navigation,
   .video-frame>video,
   .video-frame>.video-poster {
     transition: none;
