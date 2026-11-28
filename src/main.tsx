@@ -15,7 +15,6 @@ import './sections/Contact.css';
 import './sections/WorkingAtVirtus.css';
 import './components/LaptopMockup.css';
 import './components/PhoneMockup.css';
-import './components/TeAjudoProject.css';
 import './sections/ProofStrip.css';
 import './styles/project-motion.css';
 import App from './App';
