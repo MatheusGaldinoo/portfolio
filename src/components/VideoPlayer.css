@@ -16,9 +16,6 @@
   border: 0;
   color: var(--white) }
 
-.video-poster strong { font-family: var(--font-heading);
-  font-size: var(--type-heading)}
-
 .video-frame { border-radius: 0 }
 
 .video-frame { background: var(--navy);
@@ -44,10 +41,6 @@
 .video-play { gap: 16px;
   align-items: center;
   font-size: var(--type-heading)}
-
-.video-play>span { font-size: var(--type-small);
-  max-width: 220px;
-  text-align: left }
 
 @media(max-width:767px) { .video-play { padding: 20px } }
 

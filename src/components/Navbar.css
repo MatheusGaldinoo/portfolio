@@ -15,8 +15,6 @@
   display: flex;
   align-items: center }
 
-.nav-caption { display: none }
-
 .menu-toggle { display: none;
   background: 0 0;
   border: 0;

@@ -111,30 +111,6 @@
 
 .skip-link:focus { transform: none }
 
-.button { display: inline-flex;
-  align-items: center;
-  gap: 32px;
-  padding: 14px 24px;
-  min-height: 52px;
-  border-radius: 999px;
-  background: var(--navy);
-  color: var(--white);
-  font-size: var(--type-small);
-  font-weight: 600;
-  transition: transform .18s, background .18s }
-
-.button:hover { background: var(--navy);
-  filter: brightness(1.08);
-  transform: translateY(-2px) }
-
-.button:active { transform: translateY(1px) }
-
-.navy-section { background: var(--navy);
-  color: var(--white) }
-
-.navy-section em { font-style: normal;
-  color: var(--orange) }
-
 @media(min-width:1800px) { .container { width: calc(100% - 96px) } }
 
 @media(max-width:767px) { .container { width: calc(100% - 32px) } }
@@ -152,8 +128,6 @@
 @media(prefers-reduced-motion:reduce) { *::after { animation: none !important;
     transition: none !important } }
 
-@media(prefers-reduced-motion:reduce) { .button:hover { transform: none } }
-
 h1 { letter-spacing: -.01em }
 
 small { font-size: var(--type-small) }
@@ -170,8 +144,6 @@ h2 { font-family: var(--font-heading);
 
 .container { width: calc(100% - var(--page-gutter)*2);
   max-width: var(--container) }
-
-.navy-section p { color: var(--white) }
 
 html { max-inline-size: 100%;
   overflow-x: clip }
