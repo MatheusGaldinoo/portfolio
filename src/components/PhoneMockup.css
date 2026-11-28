@@ -109,13 +109,13 @@
 
 .iphone-mockup .video-frame { width: 100%;
   max-width: none;
-  aspect-ratio: var(--video-ratio);
+  aspect-ratio: 9 / 19.5;
   border-radius: 0;
   background: #090d14 }
 
 #beethere .iphone-mockup .video-frame { width: 100%;
   max-width: none;
-  aspect-ratio: var(--video-ratio);
+  aspect-ratio: 9 / 19.5;
   border-radius: 0;
   background: #090d14 }
 
