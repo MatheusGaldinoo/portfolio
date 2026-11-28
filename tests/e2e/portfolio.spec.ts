@@ -34,10 +34,10 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await expect(page).toHaveURL(/#projetos$/);
     await expect(page.locator('details')).toHaveCount(0);
     await expect(page.locator('#twinpulse .contributions li').first()).toBeVisible();
-    await expect(page.locator('.project-list > *').nth(3)).toHaveAttribute('id', 'twinpulse');
+    await expect(page.locator('.project-list > *').first()).toHaveAttribute('id', 'twinpulse');
     for (const photo of await page.locator('.photo img').all()) { await photo.scrollIntoViewIfNeeded(); await expect.poll(() => photo.evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0), { timeout: 15000 }).toBe(true); }
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await page.screenshot({ path: `test-results/portfolio-${width}.png`, fullPage: true });
+    await page.screenshot({ path: test.info().outputPath(`portfolio-${width}.png`), fullPage: true });
     expect(errors).toEqual([]);
   });
 }
@@ -100,25 +100,35 @@ test('identidade do Hero e contraste no contato', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
 
-  expect(await page.evaluate(() => document.fonts.check('16px "Season Collection"'))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('500 16px "JetBrains Mono"'))).toBe(true);
   await expect(page.locator('body')).toHaveCSS('font-family', /DM Sans Variable/);
-  await expect(page.locator('#hero-title')).toHaveCSS('font-family', /Season Collection/);
+  await expect(page.locator('#hero-title')).toHaveCSS('font-family', /JetBrains Mono/);
   await expect(page.locator('#projetos')).toBeVisible();
   await expect(page.locator('.hero-description')).toHaveCSS('font-family', /DM Sans Variable/);
-  await expect(page.locator('.name-first')).toHaveCSS('color', 'rgb(245, 240, 230)');
+  await expect(page.locator('.name-first')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.name-last')).toHaveCSS('color', 'rgb(244, 92, 40)');
   await expect(page.locator('.hero-scroll')).toHaveCount(0);
   await page.waitForTimeout(2800);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator('.hero-cta')).toBeVisible();
-  await page.screenshot({ path: 'test-results/hero-final.png' });
+  const projectsLink = page.getByRole('navigation').getByRole('link', { name: 'Projetos', exact: true });
+  await projectsLink.hover();
+  await expect(projectsLink).toHaveCSS('color', 'rgb(244, 92, 40)');
+  await expect(projectsLink).toHaveCSS('text-decoration-line', 'none');
+  const heroCta = page.locator('.hero-cta');
+  await heroCta.hover();
+  await expect(heroCta).toHaveCSS('background-color', 'rgb(244, 92, 40)');
+  await expect(heroCta).toHaveCSS('text-decoration-line', 'none');
+  await expect(heroCta).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -2)');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(heroCta).toHaveCSS('transform', 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.screenshot({ path: test.info().outputPath('hero-final.png') });
 
   const heroNameTop = await page.locator('#hero-title').evaluate(element => element.getBoundingClientRect().top);
   expect(heroNameTop).toBeLessThan(220);
 
   const linkedIn = page.locator('.contact-links-row a').filter({ hasText: 'LinkedIn' });
-  // User input cancels the pending Hero preview before navigating to the footer.
-  await page.mouse.wheel(0, 1);
   await linkedIn.scrollIntoViewIfNeeded();
   await expect.poll(async () => {
     await linkedIn.hover();
@@ -143,11 +153,11 @@ test('temas das seções alternam entre escuro e claro', async ({ page }) => {
   });
   expect(backgrounds).toEqual({
     hero: 'rgb(0, 0, 0)',
-    proof: 'rgb(245, 240, 230)',
+    proof: 'rgb(255, 255, 255)',
     projects: 'rgb(0, 0, 0)',
-    work: 'rgb(245, 240, 230)',
+    work: 'rgb(0, 0, 0)',
     achievements: 'rgb(0, 0, 0)',
-    closing: 'rgb(245, 240, 230)',
+    closing: 'rgb(255, 255, 255)',
     footer: 'rgb(0, 0, 0)',
   });
 });
@@ -174,7 +184,7 @@ test('conquistas permanece estática, sem transições antes ou depois', async (
       closingPosition: getComputedStyle(closing).position,
       closingY: transform.m42,
       trabalhoHeight: Math.round(document.querySelector<HTMLElement>('#trabalho')!.getBoundingClientRect().height),
-      closingHeight: Math.round(closing.getBoundingClientRect().height),
+      closingType: parseFloat(getComputedStyle(closing.querySelector('h2')!).fontSize),
     };
   });
 
@@ -184,40 +194,28 @@ test('conquistas permanece estática, sem transições antes ou depois', async (
   expect(styles.closingPosition).toBe('relative');
   expect(styles.closingY).toBe(0);
   expect(styles.trabalhoHeight).toBeGreaterThanOrEqual(899);
-  expect(styles.closingHeight).toBeGreaterThanOrEqual(899);
+  expect(styles.closingType).toBe(64);
+  await expect(page.locator('.closing-headline')).toHaveCSS('font-family', /DM Sans Variable/);
 });
 
-test('prévia do Hero aguarda o zoom, revela o proof strip e retorna', async ({ page }) => {
+test('a proof strip aparece após a aproximação e a página volta à hero', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const result = await page.evaluate(async () => {
-    const portrait = document.querySelector('#inicio .photo img')!;
-    const zoom = portrait.getAnimations()[0];
-    const proof = document.getElementById('destaques')!;
-    const projects = document.getElementById('projetos')!;
-    const afterZoom = await zoom.finished.then(() => scrollY);
-    let peak = 0;
-    let revealed = false;
-    let showedProjects = false;
-    const end = performance.now() + 2200;
-    while (performance.now() < end) {
-      await new Promise(requestAnimationFrame);
-      peak = Math.max(peak, scrollY);
-      const proofBounds = proof.getBoundingClientRect();
-      const projectBounds = projects.getBoundingClientRect();
-      revealed ||= proofBounds.top >= 0 && proofBounds.bottom <= innerHeight + 2;
-      showedProjects ||= projectBounds.top < innerHeight && projectBounds.bottom > 0;
-    }
-    return { afterZoom, peak, revealed, showedProjects, final: scrollY };
+  const hero = page.locator('#inicio');
+  await expect(hero.getByRole('link', { name: 'Conheça mais sobre mim' })).toHaveAttribute('href', '#projetos');
+  await expect(hero).not.toContainText('TwinPulse');
+  const result = await hero.evaluate(async element => {
+    const animations = element.getAnimations({ subtree: true });
+    await Promise.all(animations.map(animation => animation.finished));
+    return { names: animations.map(animation => (animation as CSSAnimation).animationName), y: scrollY };
   });
-  expect(result.afterZoom).toBe(0);
-  expect(result.peak).toBeGreaterThan(40);
-  expect(result.revealed).toBe(true);
-  expect(result.showedProjects).toBe(false);
-  expect(result.final).toBe(0);
+  expect(result.names).toEqual(['hero-portrait-zoom']);
+  expect(result.y).toBe(0);
+  await expect(page.locator('#destaques')).toBeInViewport({ ratio: .9 });
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });
 
-test('interação cancela a prévia pendente e âncoras não iniciam a prévia', async ({ page }) => {
+test('a entrada por âncora conserva a posição de leitura', async ({ page }) => {
   await page.clock.install();
   await page.goto('/');
   await page.keyboard.press('Escape');
@@ -269,25 +267,32 @@ test('Campus, fotos, contatos e vídeo sob demanda', async ({ page }) => {
 
 
 
-test('cards se sobrepõem como pastas e todos usam a altura do BeeThere', async ({ page }) => {
+test('cards do desktop empilham e o último permanece encaixado', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#crypto');
   const cards = page.locator('.project-list > *');
   await expect(cards).toHaveCount(4);
-  await expect(cards.nth(3)).toHaveAttribute('id', 'twinpulse');
+  await expect(cards.first()).toHaveAttribute('id', 'twinpulse');
   await expect.poll(async () => cards.evaluateAll(nodes => new Set(nodes.map(node => Math.round(node.getBoundingClientRect().height))).size)).toBe(1);
-  const [cryptoHeight, twinHeight] = await cards.evaluateAll(nodes => [nodes[0].getBoundingClientRect().height, nodes[3].getBoundingClientRect().height]);
-  expect(Math.abs(cryptoHeight - twinHeight)).toBeLessThan(2);
-  await page.locator('#whatsapp').evaluate(card => scrollBy({ top: card.getBoundingClientRect().top - 120, behavior: 'instant' }));
-  const [top1, top2, top3] = await page.evaluate(() => ['#crypto', '#whatsapp', '#beethere'].map(id => document.querySelector(id)!.getBoundingClientRect().top));
-  expect(top2).toBeGreaterThan(top1);
-  expect(top3).toBeGreaterThan(top2);
+  await expect(page.locator('.project-list')).toHaveAttribute('data-stack', '');
+  const positions = await cards.last().evaluate(async card => {
+    const inset = parseFloat(getComputedStyle(card).top);
+    const arrival = scrollY + card.getBoundingClientRect().top - inset;
+    const tops = [];
+    for (const offset of [0, 80, 160]) {
+      window.scrollTo({ top: arrival + offset, behavior: 'instant' });
+      await new Promise(requestAnimationFrame);
+      tops.push(card.getBoundingClientRect().top);
+    }
+    return { inset, tops };
+  });
+  for (const top of positions.tops) expect(Math.abs(top - positions.inset)).toBeLessThan(2);
   await expect(page.locator('.featured-projects > .container')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('#crypto')).toHaveCSS('position', 'relative');
   await page.setViewportSize({ width: 375, height: 700 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect.poll(async () => cards.evaluateAll(nodes => new Set(nodes.map(node => Math.round(node.getBoundingClientRect().height))).size)).toBe(1);
+  await expect(page.locator('.project-list')).not.toHaveAttribute('data-stack', '');
 });
 
 test('card ultrapassado ganha sombra progressiva', async ({ page }) => {
@@ -301,34 +306,15 @@ test('card ultrapassado ganha sombra progressiva', async ({ page }) => {
   expect(Number(await crypto.evaluate(el => getComputedStyle(el, '::after').opacity))).toBeGreaterThan(0.9);
 });
 
-for (const width of [375, 1440]) {
-  test(`prévia com #inicio e clique neutro em ${width}px`, async ({ page }) => {
+for (const [width, scale] of [[375, '1.14'], [1440, '1.6']] as const) {
+  test(`retrato mantém o enquadramento em ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/#inicio');
-    await page.locator('.hero-description').click();
-    const result = await page.evaluate(async () => {
-      const hero = document.getElementById('inicio')!;
-      // Exercise cancellation of one intro while the other finishes normally.
-      hero.querySelector('.signature-stroke')!.getAnimations().forEach(animation => animation.cancel());
-      hero.querySelector('.photo img')!.getAnimations().forEach(animation => animation.finish());
-      let peak = 0;
-      let revealed = false;
-      let showedProjects = false;
-      const end = performance.now() + 2200;
-      while (performance.now() < end) {
-        await new Promise(requestAnimationFrame);
-        peak = Math.max(peak, scrollY);
-        const proofBounds = document.getElementById('destaques')!.getBoundingClientRect();
-        const projectBounds = document.getElementById('projetos')!.getBoundingClientRect();
-        revealed ||= proofBounds.top >= 0 && proofBounds.bottom <= innerHeight + 2;
-        showedProjects ||= projectBounds.top < innerHeight && projectBounds.bottom > 0;
-      }
-      return { peak, revealed, showedProjects, final: scrollY };
-    });
-    expect(result.peak).toBeGreaterThan(40);
-    expect(result.revealed).toBe(true);
-    expect(result.showedProjects).toBe(false);
-    expect(result.final).toBe(0);
+    const portrait = page.locator('#inicio .photo img');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(portrait).toHaveCSS('scale', scale);
+    await expect(portrait).toHaveCSS('animation-name', 'none');
+    await expect(page.locator('.closing-headline .char')).toHaveCount(0);
   });
 }
 
@@ -339,7 +325,7 @@ test.describe('rolagem por toque', () => {
     await page.goto('/');
     await page.keyboard.press('Escape');
     await page.locator('#crypto .contributions').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await expect(page.locator('html')).toHaveCSS('scroll-snap-type', /^y(?: proximity)?$/);
+    await expect(page.locator('#crypto')).toHaveCSS('position', 'relative');
     await expect(page.locator('#crypto .contributions')).toBeInViewport();
     await page.locator('#closing-line').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(page.locator('#closing-line')).toBeInViewport();
