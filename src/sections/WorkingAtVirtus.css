@@ -4,6 +4,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
+  min-height: 100svh;
   padding-block: clamp(64px, 7vw, 112px);
   background: var(--navy);
   color: var(--white);
@@ -82,13 +83,15 @@
 
 @media(max-width:899px) {
   .working-section {
+    min-height: 0;
     display: grid;
     align-content: start;
-    gap: 32px;
-    padding-block: 0 56px;
+    gap: 16px;
+    padding-block: 0 clamp(16px, 3vw, 24px);
   }
 
   .working-section__background {
+    --photo-fade-content: '';
     position: relative;
     aspect-ratio: 16 / 10;
     height: auto;
@@ -98,11 +101,11 @@
   .working-summary { max-width: 60ch }
 
   .working-summary__copy {
-    gap: 32px;
+    gap: 24px;
   }
 
   .working-summary__copy>div+div {
-    padding-top: 32px;
+    padding-top: 24px;
   }
 
   .working-summary__copy h3 {

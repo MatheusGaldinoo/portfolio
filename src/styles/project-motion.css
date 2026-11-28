@@ -231,10 +231,6 @@
   inset: 0;
 }
 
-#trabalho {
-  min-height: 100svh;
-}
-
 /* Manifesto de Encerramento: Minimalista, centralizado, revelando letras (cinza para branco) */
 .closing-statement {
   display: flex;

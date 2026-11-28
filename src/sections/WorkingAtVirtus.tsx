@@ -3,7 +3,7 @@ import { media } from '../config/media';
 
 export function WorkingAtVirtus() {
   return <section id="trabalho" className="working-section" aria-label="Como trabalho">
-    <Photo asset={media.teamwork} className="working-section__background" />
+    <Photo asset={media.teamwork} className="working-section__background photo--bottom-fade" />
     <div className="working-section__content container">
       <div className="working-summary">
         <div className="working-summary__copy">
