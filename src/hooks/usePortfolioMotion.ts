@@ -1,6 +1,18 @@
 import { useEffect, type RefObject } from 'react';
 import { attachProjectCardShade } from './projectCardShade';
 
+const revealItems = [
+  '.project-title',
+  '.contributions li',
+  '.tech-list > li',
+  '.recognition-group h3',
+  '.recognition-group li',
+  '.working-summary__copy h3',
+  '.working-summary__copy p',
+].join(', ');
+
+const revealGroup = '.project-copy, .recognition-groups, .working-summary__copy';
+
 export function usePortfolioMotion(main: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const root = main.current;
@@ -13,24 +25,37 @@ export function usePortfolioMotion(main: RefObject<HTMLElement | null>) {
       let active = true;
       const reveals = new Set<Animation>();
       const observer = new IntersectionObserver(entries => {
+        const groups = new Map<Element, Element[]>();
         for (const { target, isIntersecting } of entries) {
           if (!isIntersecting) continue;
-          const grouped = target.matches('ul');
-          const elements = grouped ? Array.from(target.children) : [target];
+          observer.unobserve(target);
+          const group = target.closest(revealGroup) ?? target;
+          const elements = groups.get(group) ?? [];
+          elements.push(target);
+          groups.set(group, elements);
+        }
+
+        for (const elements of groups.values()) {
+          const delayStep = Math.min(76, 240 / Math.max(1, (elements.length - 1) ** .82));
           elements.forEach((element, index) => {
-            const animation = element.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
-              { duration: 760, delay: index * 90, fill: 'backwards', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            const heading = element.matches('h3');
+            const animation = element.animate([
+              { opacity: 0, transform: `translateY(${heading ? 10 : 6}px)` },
+              { opacity: 1, transform: 'none' },
+            ], {
+              duration: heading ? 420 : 340,
+              delay: Math.round(index ** .82 * delayStep),
+              fill: 'backwards',
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            });
             reveals.add(animation);
             animation.onfinish = () => reveals.delete(animation);
           });
-          observer.unobserve(target);
         }
       });
-      const selector = '.project-title, .contributions ul, .tech-list, .recognition-group, .working-summary__copy';
-      root.querySelectorAll(selector).forEach(el => observer.observe(el));
+      root.querySelectorAll(revealItems).forEach(el => observer.observe(el));
       const list = root.querySelector<HTMLElement>('.project-list')!;
       const cards = Array.from(list.children) as HTMLElement[];
-      const shade = attachProjectCardShade(root);
       // Em telas baixas, o projeto permanece no fluxo para permitir a leitura até o fim.
       const updateStack = () => {
         const fits = cards.every((card, index) =>
@@ -38,7 +63,11 @@ export function usePortfolioMotion(main: RefObject<HTMLElement | null>) {
         list.toggleAttribute('data-stack', fits);
       };
       updateStack();
-      const sizes = new ResizeObserver(updateStack);
+      const shade = attachProjectCardShade(root);
+      const sizes = new ResizeObserver(() => {
+        updateStack();
+        shade.refresh();
+      });
       cards.forEach(card => sizes.observe(card));
       window.addEventListener('resize', updateStack);
       void document.fonts.ready.then(() => {
