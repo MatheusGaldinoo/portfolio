@@ -31,7 +31,7 @@ const groups = [
 export function Recognition() {
   return <section id="conquistas" className="recognition-section container" aria-label="Formação e conquistas">
     <div className="recognition-grid">
-      <div className="recognition-photo"><Photo asset={media.medal}/></div>
+      <div className="recognition-photo"><Photo asset={media.medal} className="photo--bottom-fade" /></div>
       <div className="recognition-groups">
         {groups.map(group => <div className="recognition-group" key={group.title}>
           <h3 className="recognition-label">

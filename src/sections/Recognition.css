@@ -7,8 +7,8 @@
 .recognition-grid h3 { font-size: var(--type-emphasis);
   margin-bottom: 20px }
 
-@media(max-width:767px) { .recognition-grid { grid-template-columns: 1fr;
-    gap: 40px } }
+@media(max-width:767px) { .recognition-grid { grid-template-columns: minmax(0, 1fr);
+    gap: 28px } }
 
 .recognition-section { padding-block: 100px;
   color: var(--text-1) }
@@ -24,7 +24,9 @@
 .recognition-context { font-size: var(--type-small);
   color: var(--text-2) }
 
-@media(max-width:767px) { .recognition-section { padding-block: 64px } }
+@media(max-width:899px) { .recognition-section { padding-block-start: 24px } }
+
+@media(max-width:767px) { .recognition-section { padding-block: 16px 44px } }
 
 @media(max-width:767px) { .recognition-grid { margin-top: 40px } }
 
@@ -38,7 +40,19 @@
 .recognition-photo .photo img { object-fit: cover;
   object-position: center }
 
-@media(max-width:767px) { .recognition-photo { height: auto; aspect-ratio: 1 } }
+@media(max-width:767px) {
+  .recognition-photo {
+    width: calc(100% + 2 * var(--page-gutter));
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin-inline: calc(-1 * var(--page-gutter));
+  }
+
+  .recognition-photo .photo {
+    --photo-fade-content: '';
+    position: relative;
+  }
+}
 
 @media(min-width:768px) { .recognition-photo { min-height: 0;
     overflow: hidden } }
@@ -118,4 +132,13 @@
 
 .recognition-context { text-align: right }
 
+@media (max-width: 767px) {
+  .recognition-groups { gap: 28px }
+  .recognition-group + .recognition-group { padding-top: 28px }
+}
+
+@media (max-width: 480px) {
+  .recognition-group li { grid-template-columns: 1fr; row-gap: 0 }
+  .recognition-context { text-align: left }
+}
 
