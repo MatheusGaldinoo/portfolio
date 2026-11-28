@@ -1,7 +1,7 @@
 .hero-full {
   /* A escala aproxima o retrato em torno do ponto definido pela origem. */
-  --hero-photo-scale: 1.5;
-  --hero-photo-origin: 55% 39%;
+  --hero-photo-scale: 1.4;
+  --hero-photo-origin: 55% 45%;
   --hero-photo-position: 65% 30%;
   position: relative;
   isolation: isolate;
@@ -24,7 +24,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgb(0 0 0 / .86), rgb(0 0 0 / .58) 42%, rgb(0 0 0 / .12) 78%);
+  background: linear-gradient(90deg, rgb(0 0 0 / .76), rgb(0 0 0 / .68) 22%, rgb(0 0 0 / .12) 68%);
 }
 
 .hero-full > .photo img {
@@ -35,7 +35,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-full > .photo img {
-    animation: hero-portrait-zoom 4.75s cubic-bezier(.2, .65, .3, 1) both;
+    animation: hero-portrait-zoom 3.6s cubic-bezier(.2, .65, .3, 1) both;
   }
 }
 
