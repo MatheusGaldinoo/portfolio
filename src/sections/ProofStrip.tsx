@@ -1,7 +1,7 @@
 const highlights = [
   {
     label: 'Ciência da Computação',
-    src: '/media/optimized/ufcg.webp',
+    src: '/logos/ufcg.png',
     alt: 'UFCG',
     className: 'proof-strip__logo proof-strip__logo--ufcg',
     width: 56,

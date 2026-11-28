@@ -10,7 +10,7 @@
 
 .proof-strip__track { display: flex;
   width: max-content;
-  animation: proof-marquee 60s linear infinite }
+  animation: proof-marquee 80s linear infinite }
 
 .proof-strip__group { display: flex;
   align-items: center;
@@ -35,8 +35,9 @@
   background: color-mix(in srgb, var(--navy) 18%, transparent) }
 
 .proof-strip__item strong { font-size: var(--type-emphasis);
-  font-weight: 400;
-  line-height: 1.2;
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.35;
   white-space: nowrap;
   color: var(--ink) }
 
@@ -52,13 +53,11 @@
 .proof-strip__logo--virtus { width: 112px;
   height: 36px }
 
-@media(hover:hover) and (pointer:fine) { .proof-strip__viewport:hover .proof-strip__track { animation-play-state: paused } }
-
 @media(max-width:767px) {
   .proof-strip { padding-block: 14px }
   .proof-strip__item { padding-inline: 18px;
     gap: 10px }
-  .proof-strip__item strong { font-size: var(--type-small) }
+  .proof-strip__item strong { font-size: var(--type-body) }
   .proof-strip__logo { width: 84px;
     height: 32px }
   .proof-strip__logo--ufcg { width: 38px;
@@ -73,6 +72,7 @@
     flex-wrap: wrap;
     justify-content: center;
     row-gap: 8px }
+  .proof-strip__group { max-width: 100%; flex-wrap: wrap; justify-content: center; row-gap: 8px }
   .proof-strip__group[aria-hidden='true'] { display: none }
 }
 
