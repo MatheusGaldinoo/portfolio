@@ -10,7 +10,7 @@ export type MediaAsset = {
 };
 
 export type Project = {
-  id: 'twinpulse' | 'crypto' | 'whatsapp' | 'beethere' | 'teajudo';
+  id: 'twinpulse' | 'crypto' | 'whatsapp' | 'beethere';
   title: string;
   status: string;
   description: string;
