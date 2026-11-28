@@ -12,13 +12,21 @@ const projectLogos: Partial<Record<Project['id'], string>> = {
 
 export function ProjectCard({ project }: { project: Project }) {
   const hasMedia = project.id === 'twinpulse' || project.id === 'whatsapp' || project.id === 'beethere';
+  const logo = projectLogos[project.id];
   return (
     <article className={`project project-${project.id} ${hasMedia ? 'has-media' : 'text-project'}`} id={project.id} aria-labelledby={`${project.id}-title`}>
       <div className="project-grid">
-        <div className="project-copy">
-          <h3 className="project-title" id={`${project.id}-title`}>{projectLogos[project.id] && <img loading="lazy" className="project-logo" src={projectLogos[project.id]} alt="" width="48" height="48"/>}{project.title}</h3>
-          <p className="project-status">{project.status}</p>
+        <header className="project-intro">
+          <div className="project-identity">
+            {logo && <img loading="lazy" className="project-logo" src={logo} alt="" width="48" height="48"/>}
+            <div>
+              <h3 className="project-title" id={`${project.id}-title`}>{project.title}</h3>
+              <p className="project-status">{project.status}</p>
+            </div>
+          </div>
           <p className="project-description">{project.description}</p>
+        </header>
+        <div className="project-details">
           <div className="contributions"><ul>{project.contributions.map(item => <li key={item}>{item}</li>)}</ul></div>
           <TechList items={project.technologies}/>
         </div>

@@ -33,22 +33,26 @@
 .project-grid {
   display: grid;
   height: 100%;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
 
-.project-copy {
-  display: flex;
-  flex-direction: column;
+.project-intro,
+.project-details {
   min-width: 0;
-  height: 100%;
   max-width: 88ch;
 }
 
-.project-title {
+.project-identity {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+.project-title {
   font-size: var(--type-heading);
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 .project-logo {
@@ -59,17 +63,22 @@
 }
 
 .project-status {
-  margin-top: 12px;
+  margin-top: 4px;
   color: var(--project-muted);
+  font-size: var(--type-small);
   font-weight: 500;
 }
 
 .project-description {
-  margin-top: 12px;
+  margin-top: 16px;
   color: var(--project-muted);
 }
 
-.project .contributions { margin-block: 24px }
+.project-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
 .project .contributions ul {
   list-style: disc;
@@ -80,15 +89,14 @@
 .project .contributions li + li { margin-top: 10px }
 .project .contributions li::marker { color: var(--orange) }
 
-.project-copy > .tech-list {
-  width: fit-content;
+.project-details > .tech-list {
   margin: auto 0 0;
   padding-top: 16px;
   border-top: 1px solid var(--project-line);
   gap: 14px 20px;
 }
 
-.project-copy > .tech-list li { font-weight: 600 }
+.project-details > .tech-list li { font-weight: 600 }
 
 .project-visual {
   display: flex;
@@ -108,10 +116,14 @@
 @media (min-width: 768px) {
   .project-list { grid-template-rows: repeat(var(--project-count), 1fr) }
   .project-list > .project { min-height: min(76svh, 48rem) }
+  .project-grid { grid-template-rows: auto 1fr; row-gap: 24px }
   .has-media .project-grid {
     grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
-    gap: 5%;
+    column-gap: 5%;
   }
+  .project-intro { grid-area: 1 / 1 }
+  .project-details { grid-area: 2 / 1 }
+  .project-visual { grid-area: 1 / 2 / 3 / 3 }
 }
 
 @media (max-width: 767px) {
@@ -120,9 +132,16 @@
     border-radius: 14px;
   }
 
-  .project-title { gap: 12px }
-  .project-logo { width: 40px; height: 40px }
-  .project-status { font-size: var(--type-small) }
+  .project-identity { gap: 10px }
+  .project-title { font-size: clamp(23px, 6vw, 30px) }
+  .project-logo { width: 36px; height: 36px }
+  .project-description { margin-top: 12px; line-height: 1.5 }
+  .project .contributions ul { padding-inline-start: 18px; line-height: 1.5 }
+  .project .contributions li + li { margin-top: 8px }
+  .project-details > .tech-list { gap: 8px 14px; padding-top: 12px }
+  .project-details .tech-list li { gap: 6px; min-width: 0; min-height: 28px }
+  .project-details .tech-list :is(img, .tech-claude-mark) { width: 24px; height: 24px }
+  .project-details .tech-list .tech-pandas img { width: 56px }
   .project-visual .phone-mockup.iphone-mockup { width: min(66%, 210px) }
 }
 

@@ -11,7 +11,7 @@ const revealItems = [
   '.working-summary__copy p',
 ].join(', ');
 
-const revealGroup = '.project-copy, .recognition-groups, .working-summary__copy';
+const revealGroup = '.project-grid, .recognition-groups, .working-summary__copy';
 
 export function usePortfolioMotion(main: RefObject<HTMLElement | null>) {
   useEffect(() => {
