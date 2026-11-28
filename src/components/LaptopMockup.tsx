@@ -16,7 +16,9 @@ export function LaptopMockup({ asset }: { asset: MediaAsset }) {
         <span className="laptop-camera" aria-hidden="true" />
         <MediaPreview className="laptop-display media-preview__trigger" label="Ampliar tela do TwinPulse"
           title="Tela do TwinPulse" media={<img src={asset.webpSrc ?? asset.src} alt={asset.alt} />}>
-          <img loading="lazy" src={asset.src} alt={asset.alt} width={asset.width} height={asset.height} />
+          <span className="laptop-display__surface" style={{ aspectRatio: `${asset.width} / ${asset.height}` }}>
+            <img loading="lazy" src={asset.src} alt={asset.alt} width={asset.width} height={asset.height} />
+          </span>
         </MediaPreview>
       </div>
       <div className="laptop-deck" aria-hidden="true">

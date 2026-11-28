@@ -41,10 +41,3 @@ html:has(.media-preview[open]) { overflow: hidden }
   margin-inline: auto;
   object-fit: contain;
 }
-
-.laptop-display.media-preview__trigger {
-  display: block;
-  cursor: zoom-in;
-}
-
-.laptop-display.media-preview__trigger:focus-visible { outline-offset: -3px }
