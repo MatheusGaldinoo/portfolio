@@ -54,7 +54,7 @@ export const beethere: Project = {
     'Liderei a concepção da ideia e o time responsável pelo desenvolvimento.',
     'Conduzi a pesquisa de usuários para validação do problema (42 entrevistas e 800 respostas de formulário).',
     'Estruturei o modelo de negócio, escopo e proposta de valor com Canvas, TAP e one-page.',
-    'Prototipei fluxos navegáveis no Figma e desenvolvi a interface em React e TypeScript.',
+    'Criei o vídeo de sintése do projeto com animação e aúdio gerados por IA.',
     'Apresentei presencialmente o produto em pitches para bancas e investidores.',
   ],
   technologies: ['React', 'TypeScript', 'Figma', 'Claude', 'ElevenLabs'],
