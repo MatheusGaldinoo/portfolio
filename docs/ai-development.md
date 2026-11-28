@@ -1,5 +1,7 @@
 # Registro real do desenvolvimento assistido
 
+- Corrigida a aplicação da Season Collection: o token `--font-body` usava o nome errado ("Season Colection"), não havia `@font-face` e o Hero ainda forçava Manrope (duas regras: uma já corrigida e outra sobrescrevendo o título com DM Sans); a asserção E2E que esperava Manrope foi ajustada para a fonte real. O WOFF2 variável da versão trial foi hospedado em `public/fonts`, com pré-carregamento no HTML e fallback para DM Sans Variable. O `@font-face` cobre `wght` de 300 a 900; a licença de uso pessoal está registrada em `public/fonts/LICENSE.txt`. O pré-carregamento e a dependência sem uso do Plus Jakarta Sans foram removidos. Conforme definido pelo usuário, a Season Collection passou a ser usada apenas nos títulos (`--font-heading`); o corpo voltou para DM Sans Variable e o Bowlby One SC ficou restrito à marca d'água "MATHEUS GALDINO" do footer, a pedido do usuário. Ainda falta conferir o estágio da variável (Sans/Mix/Serif) com a referência enviada pelo usuário. Para publicação comercial, substituir o arquivo trial por uma versão licenciada.
+
 - Removidos dados de experiência e IA sem consumidores, estilos da faixa antiga e o processamento de parallax sem elementos correspondentes. A revisão visual seguinte foi revertida.
 
 - Hero com logos, graduação em andamento, zoom discreto e prévia dos projetos. TEAjudo detalha o trabalho de produto e pitch. Imagem social PNG de 1200 × 630 usa a foto original, com metadados Open Graph e Twitter. Trading Bot ganhou texto mais largo e ícone revelado na rolagem; laptop ampliado é centralizado dentro do TwinPulse.
@@ -147,7 +149,39 @@ Entrega local, sem commit, push ou publicação.
 
 Foto de Como trabalho mantida no original `CampusMobile_20260202-225.jpeg` (6766 × 4386), agora inteira: removidas proporções forçadas, posição de recorte e animação de zoom no hover. Os três vínculos do Hero passaram a cards brancos com texto navy; nomes visíveis UFCG, VIRTUS e Campus Mobile retirados por já constarem nas logos, preservando a identificação nos textos alternativos. Ponto preto adicionado após Galdino. Retirados fundo e padding das caixas dos ícones de contato. Ícone de medalhas redesenhado como medalha com estrela e fita, preservando viewBox, traço e cor dos ícones de cursos e extracurriculares. Aplicada a skill Impeccable para refinamento pontual; conferência visual em desktop e mobile, sem alterar outras seções.
 
-Build aprovado e ausência de overflow conferida em cinco larguras. Foto validada também com movimento habilitado: proporção natural, sem transform, scale ou transição; contatos com fundo transparente e padding zero. Na suíte, 13 cenários passaram; o cenário da prévia revelou que o tempo de carregamento consumia parte do relógio de teste. O relógio passou a ser pausado antes da navegação, e esse cenário passou em três repetições. Detector Impeccable executado uma vez: avisos preexistentes sobre Plus Jakarta Sans (escolha expressa do autor) e detalhes do mockup do laptop, preservados fora do escopo desta alteração.
+Build aprovado e ausência de overflow conferida em cinco larguras. Foto validada também com movimento habilitado: proporção natural, sem transform, scale ou transição; contatos com fundo transparente e padding zero. Na suíte, 13 cenários passaram; o cenário da prévia revelou que o tempo de carregamento consumia parte do relógio de teste. O relógio passou a ser pausado antes da navegação, e esse cenário passou em três repetições. ## 2026-11-21 — Suavização de Degradê, Enquadramento Hero, Headline e Harmonização de Tons
+
+Ajustes executados:
+1. **Transição do degradê do Hero**:
+   - Ajustada a curva em [globals.css](file:///c:/Users/samue/OneDrive/%C3%81rea%20de%20Trabalho/Computacao/portfolio/src/styles/globals.css) para eliminar qualquer corte brusco com paradas progressivas de transparência (`rgba(0,0,0,1)` até `transparent 100%`).
+2. **Posição da imagem do Hero**:
+   - `object-position` ajustado para `88% 35%` (desktop) e `88% center` (mobile), afastando a pessoa confortavelmente para a direita e integrando-a com a difusão do degradê.
+3. **Seção Headline / Manifesto**:
+   - Altura vertical reduzida para `min-height: 40svh` e espaçamento compacto (`padding-block: clamp(48px, 6vw, 96px)`).
+   - Frase limitada a no máximo duas linhas (`max-width: 900px`, quebra estruturada entre "O código começa" e "com uma pergunta.").
+4. **Harmonização dos tons escuros**:
+   - Fundo base mapeado para o mesmo preto da seção de contatos (`--surface-0: hsl(0, 0%, 0%)`).
+
+Validação:
+- Build de produção gerado com sucesso.
+- 17 testes do Playwright aprovados com 100% de sucesso.
+
+Solicitações atendidas:
+1. **Tema Details.so**: Adaptação dos tokens de design para o esquema de cores escuro oficial de `details.so` (`--surface-0` até `--surface-4`, `--text-1`, `--text-2`, bordas `--border-1`, `--border-2` e sombras de alta fidelidade).
+2. **Hero refinado**:
+   - Remoção dos cards flutuantes sobre a fotografia do Hero.
+   - Gradiente preto cobrindo com solidez quase toda a metade esquerda do Hero (`linear-gradient(90deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.96) 44%, rgba(0,0,0,.75) 52%, rgba(0,0,0,.2) 68%, transparent 80%)`), garantindo contraste e legibilidade impecáveis para o nome e o subtítulo editorial.
+   - Posicionamento da imagem (`object-position: 78% 35%` no desktop e `78% center` no mobile) deslocando a fotografia ligeiramente à direita para que Matheus fique visível entre 61% e 95% do canvas, sem sofrer cortes na lateral direita e sem ser encoberto pelo gradiente.
+3. **Retorno do Proof Strip**:
+   - Reintegração do `ProofStrip` como faixa horizontal institucional logo abaixo do Hero, com divisórias sutis e logos de UFCG, VIRTUS e Campus Mobile com seus títulos formatados.
+   - Ajuste da prévia de rolagem para animar suavemente até o título de Projetos após a assinatura e retornar.
+4. **Rodapé com marca d'água fluida (estilo Hebbia)**:
+   - Redimensionamento proporcional da marca d'água "MATHEUS GALDINO" para `clamp(24px, 5.6vw, 86px)` com margens de segurança laterais, eliminando completamente qualquer corte das letras iniciais ("Ma") e finais ("no") em telas de 320px a 1440px+.
+
+Validação:
+- `npm run build` aprovado sem erros de bundle ou TypeScript.
+- Suíte completa de 17 testes do Playwright (`npx playwright test`) executada com 100% de sucesso.
+- Verificação visual dos prints nos viewports de 320, 375, 768, 1024 e 1440 px confirmando ausência de overflow ou cortes.
 
 ### Laptop como foco da rolagem
 
@@ -174,3 +208,185 @@ Projetos passou ao estilo tipográfico de Contato, em branco sobre azul escuro, 
 TwinPulse passou a usar o token navy (#142449), compartilhado com o azul escuro principal da aplicação.
 Removido o sublinhado de Projetos. Cabeçalho integrado ao TwinPulse com menor intervalo vertical e divisor horizontal no estilo da borda de tech-list.
 Entrega consolidada na branch refactor/portfolio em commits Conventional Commits. Build de produção aprovado e suíte completa com 17 testes aprovados em cinco larguras de tela.
+
+## 20 de novembro de 2026 — movimento do portfólio
+
+A branch feat/portfolio-motion partiu de origin/main (0df2610). Os cinco projetos ganharam cards independentes. A altura real de cada card determina quando ele pode se fixar na tela. O menu, as capas de vídeo, as listas de contribuições e a frase anterior ao contato ganharam transições. O mockup do TwinPulse passou a ser estático.
+
+As referências visuais foram o empilhamento de Delta Cafés e o parallax de Preymaker, disponíveis na galeria do Details. O retrato ganhou duas versões WebP, e a preferência de movimento reduzido mantém uma leitura linear. A suíte de navegador cobre a sobreposição, a saída da pilha por toque, o acesso por teclado e cinco larguras de tela.
+
+## 21 de novembro de 2026 — temas alternados e ajustes finais
+
+A marca d’água do rodapé passou a ser um SVG com `textLength`, igualando a largura da linha divisória do contato. O contato trocou as logos de aplicativos por ícones Lucide. O texto de encerramento usa `data-scroll="scrub"` e interpola a cor das letras do cinza amornado para o tom final, preservando a laranja na segunda linha; com movimento reduzido, as cores finais aparecem sem animação. O `usePortfolioMotion` deixou de animar `#closing-line` para não conflitar com o scrub.
+
+A sequência visual agora alterna temas de forma deliberada: Hero escuro, proof strip claro, projetos escuros, Como trabalho claro, conquistas escuras, encerramento claro e rodapé escuro. Para as seções claras, o texto usa `--ink` e o realce usa `--orange`, variante mais escura do laranja para manter contraste AA sobre o creme. Bordas e divisórias dessas seções também usam o azul escuro com baixa opacidade.
+
+Validação local: build de produção aprovado e 18 testes Playwright passaram após os ajustes, incluindo a nova asserção de temas alternados. Nenhuma publicação automática.
+
+## 22 de novembro de 2026 — transições entre seções
+
+Foi experimentado um `src/hooks/sectionTransition01.ts` com `pin` e `reveal`, além dos atributos `data-st-y`, `data-st-opacity` e `data-st-overlay`. O parallax foi removido primeiro a pedido do usuário; depois, o próprio `pin` do Como trabalho e o `reveal` do encerramento passaram a causar falhas antes e depois de conquistas. O usuário escolheu desacoplar a seção, mantendo conteúdo e visual atuais.
+
+Estado final: nenhuma seção do `main` usa `data-st-01`. O hook foi removido, `App` voltou a inicializar apenas `textReveal02` depois de `document.fonts.ready`, e o CSS de transição (`min-height` por atributo, override de `sticky`, pseudo-elemento de fundo e `will-change`) foi retirado. `#trabalho` recebeu `min-height: 100svh` em CSS para preservar a altura que antes vinha do atributo; `.closing-statement` já tinha altura própria. Conquistas segue o fluxo normal, sem z-index injetado, transform, variável `--st-reveal-y` ou `::after` de transição.
+
+Validação local: build de produção aprovado e 18 testes Playwright passaram, incluindo a ausência de `data-st-01` no `main`, a ausência de pseudo-elemento e de variável de reveal em conquistas, `transform` neutro no encerramento e a altura mínima de Como trabalho e do encerramento. Nenhuma publicação automática.
+
+## 22 de novembro de 2026 — Hero alinhado à main, sem cards
+
+O usuário pediu o Hero como na `main`, mantendo só a ausência dos cards, e depois solicitou o CTA abaixo da descrição e a animação de zoom do retrato. `src/components/HeroSignature.tsx` voltou ao conteúdo da `main`. Em `src/sections/Hero.tsx`, o Hero recebeu o CTA “Conheça meus projetos” para `#projetos` e a lógica de prévia da `origin/main`, que espera o zoom do retrato e a assinatura antes de revelar os projetos. O `ProofStrip` de cards não foi incluído.
+
+No CSS, o Hero preserva fundo `#142449` e tipografia `Manrope`/`DM Sans Variable` nesta branch, além do gradiente e enquadramento originais. Foi adicionada a animação `hero-portrait-zoom` com `transform-origin: 68% 40%`, respeitando `prefers-reduced-motion`. Os testes de prévia foram alinhados ao comportamento baseado no zoom.
+
+Validação: `npm run build` aprovado (TypeScript e Vite) e testes Playwright executados localmente. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — descrições próximas ao subtítulo dos projetos
+
+A pedido do usuário, as descrições de TwinPulse, Crypto Trading Bot, WhatsApp AI Assistant, BeeThere e TEAjudo foram aproximadas do status/subtítulo exibido sob o título. A margem superior das descrições passou de 28–32 px para 12 px nos estados base e sobrescreventes de `ProjectCard.css`, `BeeThereProject.css` e `FeaturedProjects.css`. Nenhum texto, conteúdo, ordem ou outro espaçamento foi alterado.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — CSS dividido por componente
+
+O `src/styles/globals.css` foi separado em arquivos CSS co-localizados com cada componente ou seção. Permaneceram no global apenas base/reset, tokens, fontes e utilitários; `src/main.tsx` importa os arquivos na ordem que reproduz a cascata original, antes de `project-motion.css`. Nenhuma regra visual foi adicionada ou removida: a única alteração de texto foi a conversão de `background: none/transparent` para `background: 0 0`, equivalente e necessária para manter o `background-position` calculado após a separação.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Comparação de estilos computados em 320, 375, 768, 1024 e 1440 px, com e sem `prefers-reduced-motion`, não encontrou diferenças além do progresso instantâneo de uma animação de traço. A suíte Playwright permaneceu com o mesmo resultado do baseline local (11 falhas pré-existentes e 7 passagens). Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — escala tipográfica e hierarquia de conquistas
+
+A pedido do usuário, a skill `impeccable` foi aplicada à seção “Formação e conquistas” e, depois, estendida ao site inteiro. `src/styles/tokens.css` passou a expor cinco papéis tipográficos: `--type-small` (15 px), `--type-body` (17 px), `--type-emphasis` (22 px), `--type-heading` (`clamp(28px, 3vw, 40px)`) e `--type-display` (`clamp(48px, 8vw, 96px)`). Todos os valores literais de `font-size` nos CSS de `src` foram convertidos nesses tokens; o `<small>` do rodapé também passou a usar `--type-small`, evitando os 12 px padrão do navegador. Permaneceram como exceção apenas os `4px` e `0` das teclas do mockup do laptop, que são arte, não texto do site.
+
+Em `src/sections/Recognition.css`, o título deixou de crescer para `--type-display` no mobile e usa `--type-heading` em todas as larguras. Os rótulos dos grupos ficaram em `--type-emphasis` com peso 700, os nomes dos itens em `--type-body` com peso 600 e o contexto em `--type-small` com peso 400 e cor `--text-2`. Nenhum texto, dado ou copy foi alterado.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Auditoria dos estilos calculados em 320, 375, 768, 1024 e 1440 px confirmou apenas os cinco tamanhos de texto previstos, sem overflow horizontal; o item mais longo quebra em três linhas sem corte. O detector da skill apontou dois avisos pré-existentes em `LaptopMockup.css` (borda de destaque em elemento arredondado e `Arial` no teclado do mockup). A suíte Playwright manteve o baseline local de 11 falhas pré-existentes e 7 passagens. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — cards de projetos uniformes
+
+A pedido do usuário, os elementos equivalentes dos cinco cards passaram a compartilhar os mesmos estilos. O título de BeeThere saiu de `--type-display` e agora usa o mesmo `--type-heading` dos demais; status, descrição, contribuições e tecnologias também passaram a usar os mesmos tamanhos e espaçamentos. A largura da coluna de texto foi unificada à medida do Crypto Trading Bot, e a descrição ficou a 12 px do status. A lista de tecnologias ganhou o mesmo recuo superior em todos os cards.
+
+As ilustrações de criptomoedas foram removidas por completo: componente, CSS, import e regras associadas. O teste de movimento das moedas foi substituído por uma verificação de ausência. Os mockups de telefone cresceram — até 600 px de altura e 360 px de largura no desktop, e 480 px por 300 px no mobile — mantendo-se dentro dos cards. Os prefixos `PoC |`, `Protótipo |` e `Automação em Produção |` foram retirados dos status, conforme o usuário confirmou, deixando apenas o período.
+
+Durante a verificação da navegação, foi adicionada rolagem determinística para âncoras ao montar o app e em `hashchange`. Isso evita que `#projetos` deixe de rolar quando a troca de hash acontece antes de o React posicionar o alvo, sem alterar a prévia do Hero nem o movimento reduzido.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Estilos calculados em 320, 375, 768, 1024 e 1440 px confirmam títulos, status, descrição, contribuições e tecnologias idênticos nos cinco cards, com a mesma largura de texto do Crypto Trading Bot e sem overflow horizontal. A suíte Playwright voltou ao baseline local de 11 falhas pré-existentes e 7 passagens; o teste das criptomoedas passou a verificar a ausência das ilustrações. O detector da skill repetiu apenas os dois avisos pré-existentes em `LaptopMockup.css`. README atualizado. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — títulos de seção e peso das conquistas
+
+A pedido do usuário, os títulos de seção passaram a usar o mesmo tamanho de “Entre em contato” do repositório remoto: 32 px fixos. Em `origin/main`, essa medida vem da regra final `.contact-section h2`; a escala anterior de `--type-heading` (`clamp(28px, 3vw, 40px)`) foi substituída por `32px` em `src/styles/tokens.css`, mantendo os cinco papéis tipográficos. Houve uma reversão intermediária apenas no título do contato, que o usuário desfez em seguida: `.footer-title` voltou a `--type-heading` e a exceção mobile foi removida. Assim, Projetos, Como trabalho, Formação e conquistas, a frase de encerramento e Entre em contato compartilham 32 px em todas as larguras.
+
+Em `src/sections/Recognition.css`, os rótulos Medalhas, Cursos e Extracurriculares passaram a laranja `#f45c28` e negrito (700), enquanto os nomes dos itens ficaram em peso normal (400). A hierarquia combina cor e peso nos rótulos, mantendo nomes em 17 px e contexto em 15 px.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Auditoria em 320, 375, 768, 1024 e 1440 px confirmou os cinco títulos de seção em 32 px, rótulos laranja em negrito, nomes em peso normal e ausência de overflow horizontal. O detector da skill repetiu apenas os dois avisos pré-existentes em `LaptopMockup.css`. README atualizado. Entrega local, sem commit ou publicação.
+
+Durante a validação, `src/sections/FeaturedProjects.tsx` e `tests/e2e/portfolio.spec.ts` foram alterados fora desta entrega, reduzindo a seleção para três cards e trocando as expectativas de seleção. Com esse estado intermediário, a suíte Playwright reportou 12 falhas e 6 passagens; o ajuste posterior da seleção e dos testes está registrado na seção seguinte.
+
+## 23 de novembro de 2026 — TwinPulse e TEAjudo fora da interface
+
+A pedido do usuário, os cards de TwinPulse e TEAjudo deixaram de ser renderizados em `src/sections/FeaturedProjects.tsx`. O conteúdo e os componentes permanecem no repositório, mas a seleção exibe apenas Crypto Trading Bot, WhatsApp AI Assistant e BeeThere. As asserções das E2E que esperavam os dois cards foram ajustadas ao novo estado.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Os sete testes E2E que cobrem a seleção de projetos passaram nas larguras 320, 375, 768, 1024 e 1440 px, incluindo a ausência dos dois cards, a ordem dos três restantes e a igualdade de altura. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — TwinPulse restaurado
+
+A pedido do usuário, o card de TwinPulse voltou à seleção de projetos, na última posição, com sua captura, contribuições e tecnologias. TEAjudo permanece fora da interface. As asserções das E2E foram atualizadas para quatro cards, com TwinPulse ao final.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Os mesmos sete testes E2E da seleção passaram nas cinco larguras. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — foto de fundo em “Como trabalho”
+
+A pedido do usuário, a fotografia da seção deixou de ocupar uma coluna e passou a preencher toda a seção `#trabalho`. O componente `Photo` continua responsável pela mídia e pelo fallback; `src/config/media.ts` agora aponta `teamwork` para o arquivo `.png` realmente presente em `public/media`, com as dimensões reais do derivado (740 × 477) e enquadramento em `center 42%`. A coluna de texto ficou sozinha, limitada a 820 px, com o título e os parágrafos em cor clara sobre a imagem.
+
+A máscara é um gradiente preto aplicado por `::after`: de `rgba(0, 0, 0, .78)` à esquerda até `.34` à direita no desktop, e de `.72` a `.50` no mobile, mantendo o texto legível sem escurecer toda a fotografia. O divisor entre os dois blocos passou a usar branco translúcido. Como a foto em coluna não existe mais, foram removidos o frame, o parallax em `scrollFallback.ts` e as regras de `project-motion.css` ligadas a `.working-summary__photo` e `.working-summary__frame`, incluindo a animação `team-parallax`.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Verificação em navegador nas larguras 320, 375, 768, 1024 e 1440 px confirmou que a imagem carrega, cobre toda a seção, a máscara está aplicada, o texto permanece em `rgb(245, 240, 230)` e não há overflow horizontal. O teste E2E de temas continua defasado em relação à paleta atual — era uma das falhas pré-existentes do baseline e seu valor esperado para a seção não foi alterado nesta entrega. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — BeeThere como referência de altura dos cards
+
+A pedido do usuário, `usePortfolioMotion.ts` passou a medir o card do BeeThere (o filho direto `.beethere-project` da lista) em vez do Trading Bot. A medida é a altura natural do card, sem o acréscimo fixo de 160 px usado antes, e continua sendo aplicada por `--project-card-height` a todos os cards da seleção. O article interno do BeeThere também recebe `height: auto` durante a medição: sem isso, o `height: 100%` dele colapsava porque o pai estava sendo medido, gerando `0px`. A quantidade de cards nunca definiu a altura — o valor vinha de um único card medido pelo hook; agora esse card é o BeeThere.
+
+O `--card-height` inline, que não era consumido por nenhuma regra, foi removido junto com a variável `cards`. O nome do teste que verificava a igualdade de alturas deixou de citar o Trading Bot.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Medição em navegador com movimento: todos os quatro cards com a mesma altura em 1440 px (563), 1024 px (639), 768 px (673), 375 px (1227) e 320 px (1309), sem conteúdo cortado (`scrollHeight` igual a `clientHeight`). Os sete testes E2E da seleção passaram. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — fotos na resolução original
+
+A pedido do usuário, as fotografias passaram a usar sempre o arquivo original disponível. A foto de fundo de “Como trabalho” voltou ao JPEG `CampusMobile_20260202-225.jpeg` (6766 × 4386), restaurado do commit `fae58af` e com hash idêntico ao objeto do Git; `src/config/media.ts` trocou o derivado PNG de 740 × 477 pelo helper `photo()`, preservando o enquadramento `center 42%`. O retrato do Hero, a medalha e a captura do TwinPulse já apontavam para os originais e não foram alterados.
+
+Removidos de `index.html` os preloads `imagesrcset` do Hero em WebP e da assinatura em WebP: eles baixavam versões menores que a página nunca solicitava. Os arquivos continuam em `public/media/optimized/` como auxiliares, e `ufcg.webp` segue sendo a única otimização consumida. README e `docs/media-guide.md` registraram a política de usar originais nas fotografias.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Os seis testes E2E de conteúdo/recursos nas larguras 320, 375, 768, 1024 e 1440 px e de fotos/vídeo sob demanda passaram. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — WebP de alta qualidade para “Como trabalho”
+
+A pedido do usuário, gerei `public/media/optimized/campus-equipe-6766.webp` a partir do JPEG original com Pillow (`ImageOps.exif_transpose`, `RGB`, `method=6`, qualidade 92), mantendo os 6766 × 4386 px. O arquivo tem 6.035.650 bytes, contra 16.764.719 do JPEG — redução de aproximadamente 64% sem perder resolução. Tests locais com qualidades 88 e 95 resultaram em 4,2 MB e 8,3 MB; a 92 foi escolhida como ponto de equilíbrio.
+
+`MediaAsset` ganhou o campo opcional `webpSrc`, e `Photo` passou a envolver a imagem em `<picture>` com `<source type="image/webp">` quando ele existe. O JPEG original continua como `src` e fallback nativo; `src/config/media.ts` aplicou o WebP somente a `teamwork`. README e `docs/media-guide.md` descrevem a nova política.
+
+`.photo picture` usa `display: block` com largura e altura de 100%. A primeira tentativa com `display: contents` deixou o `<img>` lazy sem caixa própria: o navegador não iniciava a requisição ao rolar até a seção, e o teste E2E falhava de forma intermitente. Com o `<picture>` preenchendo o contêiner, o carregamento lazy volta a disparar corretamente.
+
+O teste E2E agora verifica o `srcset` do `<source>` e o `currentSrc` escolhido pelo navegador. O timeout do poll de carregamento das fotos passou de 5 s para 15 s para acomodar o decode do arquivo de 6 MB em máquinas mais lentas; uma execução intermitente havia excedido os 5 s em 1024 px.
+
+A pedido do usuário, a foto de “Como trabalho” recebeu a mesma máscara do Hero. Os gradientes passaram para os tokens `--photo-mask` e `--photo-mask-mobile` em `src/styles/tokens.css`, consumidos por `.hero-full::after` e `.working-section::after` no desktop e no mobile. Antes, a seção usava um gradiente preto mais fraco (`.78/.58/.34` no desktop e `.72/.5` no mobile).
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Os seis testes E2E de conteúdo/recursos e fotos passaram, incluindo a verificação de que o navegador escolhe o WebP no fundo de “Como trabalho” e de que `::after` das duas seções tem o mesmo `background-image` calculado. A suíte completa segue com três falhas pré-existentes e alheias a esta entrega (fonte do corpo, cores de tema e altura da seção de encerramento). Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — máscara mais escura em “Como trabalho”
+
+O usuário pediu mais escuridão no lado esquerdo da foto para melhorar a leitura do texto e ofuscar o figurante ao lado. A igualdade com a máscara do Hero foi substituída por dois tokens próprios em `src/styles/tokens.css`: `--photo-mask-work`, com `rgba(0, 0, 0, .96)` na borda esquerda, `.88` em 34%, `.5` em 62% e `.12` em 88%; e `--photo-mask-work-mobile`, vertical, com `.94` no topo, `.78` em 55% e `.55` na base. `.working-section::after` passou a usar esses tokens; o Hero permanece com `--photo-mask` e `--photo-mask-mobile`.
+
+O E2E deixou de exigir máscaras iguais e agora confirma que a de “Como trabalho” é diferente e começa em `rgba(0, 0, 0, 0.96)`.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Os seis testes E2E de conteúdo/recursos e fotos passaram. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — Hero alinhada ao tema escuro atual
+
+O usuário escolheu o tema escuro vigente como referência visual. `src/sections/Hero.css` foi reescrito sem as declarações duplicadas e conflitantes (Manrope, três `letter-spacing`, duas alturas, três recuos superiores e regras mortas de `.hero` e do sublinhado). A foto e o véu passaram a usar os mesmos tokens das demais seções escuras: `--navy` como fundo e gradiente preto em vez do `#142449`/creme literais; o texto usa `--white`/`--orange` e a descrição usa `--type-body` (17 px), como os textos de projeto e conquistas. O cabeçalho sobre a foto trocou o gradiente `#142449` por preto translúcido e o menu mobile usa `--surface-1-85`.
+
+Em seguida o usuário pediu a restauração de quatro comportamentos da versão anterior: o zoom lento da foto (`hero-portrait-zoom`, 4,75 s, `scale` de 1 a 1.085, apenas com `prefers-reduced-motion: no-preference`), o CTA com glassmorfismo (`GlassCtaButton` voltou a ser usado em `Hero.tsx`), a proximidade entre “Matheus” e “Galdino” (os spans voltaram a `inline` ao lado do `<br/>` e a entrelinha passou a 1.2, deixando as linhas a 1–3 px uma da outra em vez dos 42–86 px anteriores) e a rolagem de prévia. A prévia foi reimplementada a partir do histórico (`4b0728b`): espera o zoom e a assinatura terminarem (4,75 s + 250 ms, cerca de 5 s no total, para não exigir uma permanência longa na Hero), percorre apenas a altura do `#destaques` (proof strip), sem revelar `#projetos`, e retorna ao topo e é cancelada por rolagem, navegação ou mudança da preferência de movimento. Cliques em controles e âncoras não a disparam.
+
+Validação: `npm run build` aprovado. Os quatro testes E2E de prévia passaram. Estilos calculados conferidos em 320, 375, 768, 1024 e 1440 px: zero overflow, nomes próximos, CTA com `backdrop-filter: blur(18px) saturate(1.4)` e animação de zoom ativa. Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — ponto final do scrub do encerramento
+
+O usuário pediu que a revelação do texto de encerramento termine quando o scroll chegar ao meio da seção. Em `src/hooks/textReveal02.ts`, `scrubEnd` passou de `"top 20%"` para `"center center"`: como o `<h2>` está centralizado em `.closing-statement`, o centro do texto coincide com o centro da seção, e o scrub agora chega a 100% quando esse ponto cruza o meio da viewport. O início permanece em `"top 80%"`, e nenhum outro elemento usa `data-scroll="scrub"`.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). O E2E de rolagem por toque, que leva `#closing-line` ao centro da viewport, passou; a suíte completa segue com as mesmas três falhas pré-existentes e alheias a esta mudança (fonte do corpo, cores de tema e altura da seção de encerramento). Entrega local, sem publicação.
+
+## 23 de novembro de 2026 — sombreamento dos cards ultrapassados
+
+A pedido do usuário, os cards da seleção passaram a escurecer conforme o próximo sobe e os encobre na pilha sticky. O novo `src/hooks/projectCardShade.ts` usa `ScrollTrigger` com `scrub` em cada card, tendo o card seguinte como gatilho (`top 60%` a `top 10%`), e escreve a variável `--card-shade` de 0 a 1. O hook é ligado e desligado por `usePortfolioMotion` junto com os demais efeitos de `prefers-reduced-motion: no-preference`; `document.fonts.ready` atualiza as medidas e chama `ScrollTrigger.refresh()`.
+
+Em `src/styles/project-motion.css`, um `::after` absoluto sobre o conteúdo de cada card aplica um gradiente cinza-chumbo a preto com `opacity: var(--card-shade, 0)`, sem tintura azul. Ele fica abaixo do card seguinte por causa do `z-index` da pilha, não intercepta ponteiro e desaparece quando a preferência de movimento reduzido é ativada. O último card nunca é ultrapassado e permanece sem sombreamento.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Conferência em 1440×900 com Playwright: `--card-shade` foi `0.000` com `#crypto` no topo, `0.978` ao levar `#whatsapp` ao topo e `1.000` no card do BeeThere; a opacidade calculada do `::after` acompanhou esses valores. Novo teste E2E cobre a progressão. Entrega local, sem publicação.
+
+## 23 de novembro de 2026 — rolagem animada das âncoras
+
+O usuário pediu animação de rolagem ao clicar no CTA e nos links internos. O `scroll-behavior: smooth` já estava em `html`, mas o handler de `hashchange` em `src/App.tsx` chamava `scrollIntoView({ behavior: 'instant' })` e anulava a animação nativa. A primeira versão passou a usar `smooth` no `hashchange`.
+
+Em seguida o usuário pediu uma animação mais lenta e suave. Como a rolagem nativa não expõe duração, `src/hooks/useSmoothAnchorScroll.ts` passou a interceptar cliques em `a[href^="#"]`, atualizar o hash com `history.pushState`, mover o foco para o destino com `focus({ preventScroll: true })` e conduzir a rolagem com `ScrollToPlugin` do GSAP (já instalado), com `power2.inOut` e `autoKill` para devolver o controle ao usuário se ele rolar durante a animação. Link direto (`/#projetos`) continua posicionado de imediato na montagem, e `prefers-reduced-motion: reduce` mantém o salto instantâneo. O plugin recebe `scroll-behavior: auto` inline antes de animar: sem isso, o CSS `smooth` competia com cada quadro e o `autoKill` cancelava o tween nos primeiros instantes.
+
+Por fim o usuário observou que a duração fixa deixava os saltos longos rápidos demais. A duração agora é relativa à distância medida em viewports: `1.1s * (distância / altura da viewport)^0.6`, limitada a 0,8–3 s. Assim, um salto de uma viewport mantém o ritmo anterior (~1,1 s em 1440×900), enquanto Projetos → Como trabalho (cerca de quatro viewports no desktop) leva ~2,5 s e o contato, no máximo, 3 s. A curva sublinear evita que um salto de dez viewports vire uma espera de vários segundos.
+
+Novo teste E2E amostra `scrollY` quadro a quadro após clicar no CTA do Hero e em um link do menu: exige mais de dez posições intermediárias, estabilização entre 600 ms e 1,8 s no salto curto e estabilização pelo menos 500 ms depois no salto longo; com movimento reduzido a posição salta em um quadro. Validação: `npm run build` aprovado; 18 dos 21 testes Playwright aprovados em execução isolada na porta 4175, incluindo o novo. As três falhas restantes são as pré-existentes registradas acima (fonte do corpo, cores de tema e altura da seção de encerramento), alheias à rolagem. Entrega local, sem publicação.
+
+## 23 de novembro de 2026 — ajuste fino em “Como trabalho”
+
+A pedido do usuário, os blocos de texto e a divisória da seção ficaram um pouco mais estreitos: `.working-summary` passou de 820 px para 720 px e o `max-width` dos parágrafos, de 68ch para 60ch. A linha entre os dois blocos acompanha a largura do resumo, sem regras novas.
+
+A foto de fundo foi levemente aproximada e deslocada à direita com `transform: translateX(1.5%) scale(1.03)` no wrapper `.working-section__background`. O escalonamento evita que a borda esquerda da imagem apareça durante o deslocamento; a seção continua com `overflow: hidden` e a máscara inalterada.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Conferência em navegador a 1440×900 e 375×812: resumo com 720 px/327 px, parágrafo com 567 px/327 px, divisória com 720 px/327 px, transform aplicado sem overflow horizontal e WebP de fundo carregando. Entrega local, sem publicação.
+
+## 23 de novembro de 2026 — frase de encerramento em primeira pessoa
+
+O usuário pediu uma frase mais representativa e pessoal no lugar de “O código começa com uma pergunta.”. `src/sections/ClosingStatement.tsx` passou a usar “Eu pergunto, testo, construo e entrego.”, com a mesma quebra em duas linhas e a segunda metade em laranja, preservando o scrub de cores. A escolha retoma o que o portfólio já mostra: pesquisa e validação no BeeThere e no TEAjudo, implementação nos projetos de IA e a responsabilidade pela entrega descrita em “Como trabalho”. README atualizado; o registro histórico de 21 de novembro manteve a frase antiga como parte do relato daquela data.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Entrega local, sem commit ou publicação.
+
+## 23 de novembro de 2026 — novo ajuste em “Como trabalho”
+
+O usuário pediu para levar a pessoa que estava ao centro da foto mais para a direita, afastar as duas descrições e sintetizar o texto. Em `src/sections/WorkingAtVirtus.css`, o transform do fundo passou de `translateX(1.5%) scale(1.03)` para `translateX(5%) scale(1.11)`: o deslocamento chega a 72 px em 1440 px e 18,75 px em 375 px, com escala suficiente para não revelar a borda esquerda. O `row-gap` e o `padding-top` da divisória subiram de 32 px para 48 px no desktop e de 24 px para 32 px no mobile.
+
+Os parágrafos em `src/sections/WorkingAtVirtus.tsx` foram enxugados sem remover fatos: “trabalho com” virou “atuo com” e “responsabilidades compartilhadas”, “responsabilidades divididas”; no segundo bloco, “Uso Codex, OpenCode e Antigravity com prompt engineering” virou “Com Codex, OpenCode e Antigravity, uso prompt engineering”, e “reviso o código e testo: a validação e a responsabilidade pela entrega continuam comigo” virou “reviso e testo o código: validação e responsabilidade pela entrega continuam comigo”. Os destaques em Scrum, soft skills, Antigravity, prompt engineering e responsabilidade pela entrega foram preservados.
+
+Validação: `npm run build` aprovado (TypeScript e Vite). Conferência em navegador a 1440×900 e 375×812: transform `matrix(1.11, 0, 0, 1.11, 72, 0)` e `matrix(1.11, 0, 0, 1.11, 18.75, 0)`, gap/padding de 48 px e 32 px, nenhum overflow horizontal e WebP de fundo carregando. Entrega local, sem publicação.

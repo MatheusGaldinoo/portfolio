@@ -1,0 +1,102 @@
+.laptop-frame {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.laptop-mockup {
+  --laptop-hinge-inset: 1%;
+}
+
+.laptop-screen {
+  position: relative;
+  margin-inline: var(--laptop-hinge-inset);
+  padding: 7px 4px 5px;
+  border: 1px solid #a9adb1;
+  border-radius: 8px 8px 3px 3px;
+  background: #111315;
+  box-shadow: inset 0 1px #ffffff24;
+}
+
+.laptop-camera {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #33404b;
+  transform: translateX(-50%);
+}
+
+.laptop-display {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: zoom-in;
+}
+
+.laptop-display:focus-visible { outline-offset: -3px }
+
+.laptop-display__surface {
+  position: relative;
+  display: block;
+}
+
+.laptop-display__surface img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.laptop-deck {
+  padding: clamp(4px, 1.1cqi, 7px) 12%;
+  border-top: 2px solid #85898d;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(110deg, #a8abad, #d1d3d4 42%, #bdc0c1);
+  clip-path: polygon(var(--laptop-hinge-inset) 0, calc(100% - var(--laptop-hinge-inset)) 0, 100% 100%, 0 100%);
+}
+
+.laptop-keyboard {
+  display: grid;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 4px;
+  background: #7d8286;
+  box-shadow: inset 0 1px 3px #0008;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 2px;
+}
+
+.keyboard-row i {
+  flex: 1;
+  height: clamp(2px, .85cqi, 5px);
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(#272a2d, #111315);
+  font-size: 0;
+}
+
+.keyboard-row-1 i:first-child,
+.keyboard-row-2 i:first-child,
+.keyboard-row-2 i:last-child,
+.keyboard-row-3 i:first-child,
+.keyboard-row-3 i:last-child { flex: 1.5 }
+
+.keyboard-row .space-key { flex: 5 }
+
+.laptop-trackpad {
+  width: 35%;
+  height: clamp(6px, 2.2cqi, 13px);
+  margin: 3px auto 0;
+  border: 1px solid #969b9f;
+  border-radius: 3px;
+  background: linear-gradient(110deg, #b9bdbf, #c8cbcd);
+}

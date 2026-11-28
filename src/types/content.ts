@@ -1,5 +1,7 @@
 export type MediaAsset = {
   src: string;
+  srcSet?: string;
+  webpSrc?: string;
   alt: string;
   width: number;
   height: number;
@@ -8,7 +10,7 @@ export type MediaAsset = {
 };
 
 export type Project = {
-  id: 'twinpulse' | 'crypto' | 'whatsapp' | 'beethere' | 'teajudo';
+  id: 'twinpulse' | 'crypto' | 'whatsapp' | 'beethere';
   title: string;
   status: string;
   description: string;

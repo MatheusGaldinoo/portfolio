@@ -1,0 +1,144 @@
+.hero-full {
+  /* A escala aproxima o retrato em torno do ponto definido pela origem. */
+  --hero-photo-scale: 1.4;
+  --hero-photo-origin: 55% 45%;
+  --hero-photo-position: 65% 30%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100svh;
+  min-height: 640px;
+}
+
+.hero-full > .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: var(--ink);
+}
+
+.hero-full > .photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / .76), rgb(0 0 0 / .68) 22%, rgb(0 0 0 / .12) 68%);
+}
+
+.hero-full > .photo img {
+  scale: var(--hero-photo-scale);
+  transform-origin: var(--hero-photo-origin);
+  object-position: var(--hero-photo-position);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-full > .photo img {
+    animation: hero-portrait-zoom 3.6s cubic-bezier(.2, .65, .3, 1) both;
+  }
+}
+
+@keyframes hero-portrait-zoom {
+  from { scale: calc(var(--hero-photo-scale) / 1.085) }
+  to { scale: var(--hero-photo-scale) }
+}
+
+.hero-full::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / .60) 0% 35%,
+    rgb(0 0 0 / .62) 41%, rgb(0 0 0 / .48) 48%,
+    rgb(0 0 0 / .20) 59%, rgb(0 0 0 / .05) 66%, transparent 71%);
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding-top: clamp(89px, 13.3svh, 145px);
+  color: var(--white);
+}
+
+.hero-full h1 {
+  margin: 0 0 22px;
+  font: 500 var(--type-display)/.99 var(--font-signature);
+  letter-spacing: -.072em;
+}
+
+.hero-full .name-last { color: var(--orange) }
+
+.hero-description {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+
+.hero-cta {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 22px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (hover: hover) {
+  .hero-cta:hover { background: var(--orange) }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-cta {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .hero-cta:hover:not(:active) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgb(0 0 0 / .28);
+  }
+}
+
+.hero-cta:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-full { --hero-photo-scale: 1.24; --hero-photo-origin: 66% 33% }
+}
+
+@media (max-width: 767px) {
+  .hero-full > .photo::after {
+    background: linear-gradient(180deg, rgb(0 0 0 / .82), rgb(0 0 0 / .5));
+  }
+
+  .hero-full {
+    --hero-photo-scale: 1.14;
+    --hero-photo-origin: 72% 0%;
+    --hero-photo-position: 61.5% center;
+  }
+
+  .hero-full::after {
+    background: linear-gradient(121deg, rgb(0 0 0 / .90), rgb(0 0 0 / .85) 24%,
+      rgb(0 0 0 / .76) 36%, rgb(0 0 0 / .51) 42%, rgb(0 0 0 / .21) 49%, transparent 55%);
+    mask-image: linear-gradient(black 29%, rgb(0 0 0 / .9) 42%, rgb(0 0 0 / .3) 66%, transparent 85%);
+  }
+
+  .hero-overlay { padding-top: clamp(66px, 9.5svh, 80px) }
+  .hero-full h1 { font-size: clamp(56px, 16.5vw, 64px); margin-bottom: 16px }
+  .hero-description { max-width: min(20ch, 50vw) }
+  .hero-cta { margin-top: 14px }
+}

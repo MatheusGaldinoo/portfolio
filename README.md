@@ -1,6 +1,6 @@
 # Portfólio — Matheus Galdino
 
-Portfólio estático em React 19, TypeScript e Vite, com Tailwind CSS 4 para a base de estilos e GSAP/ScrollTrigger para o laptop do TwinPulse. Não há backend nem variáveis de ambiente obrigatórias.
+Portfólio estático em React 19, TypeScript e Vite, com Tailwind CSS 4 para a base de estilos e animações vinculadas à rolagem em CSS, com GSAP/ScrollTrigger em navegadores sem esse suporte. Não há backend nem variáveis de ambiente obrigatórias.
 
 ## Executar
 
@@ -30,25 +30,27 @@ O build verifica TypeScript e gera `dist/`. `npm run typecheck` executa somente 
 - `src/config`: links e referências compartilhadas de mídia.
 - `src/styles/tokens.css` e `globals.css`: tokens, composição, estados e regras responsivas.
 
-O BeeThere tem um componente próprio. O componente e os materiais do TEAjudo permanecem no repositório para reativação futura. Não há campos ou componentes de métricas na apresentação atual.
+BeeThere e TEAjudo têm cards independentes com as respectivas apresentações do Campus Mobile.
 
 ## Interface e movimento
 
-Os cards de vínculos do Hero têm fundo branco translúcido com desfoque, borda discreta, texto claro e hover suave. As logos mantêm as cores originais. Os subtítulos dos projetos são laranja, sem fundo. A prévia revela Projetos em branco sobre azul escuro, com tipografia igual à de Contato e um divisor horizontal no estilo da lista de tecnologias, integrado ao TwinPulse.
+O Hero segue a versão da `main`, sem cards nem logos de vínculos, com CTA para `#projetos` abaixo da descrição. Os subtítulos dos projetos são laranja, sem fundo, e mostram apenas o período; títulos, descrições, contribuições e tecnologias dos cinco cards compartilham os mesmos tamanhos e espaçamentos. Todos os títulos das seções, incluindo “Entre em contato”, usam 32 px, mesma medida do remoto. Os rótulos Medalhas, Cursos e Extracurriculares aparecem em laranja e negrito, e os nomes dos itens em peso normal.
 
-O Hero mostra o retrato, nome em Plus Jakarta Sans, assinatura, vínculos acadêmicos/profissionais e CTA. O laranja principal é `#f45c28`; os projetos mantêm seus fundos atuais, incluindo TwinPulse no azul escuro principal da paleta, chatbot verde e BeeThere creme.
+O Hero mostra o retrato, nome em Manrope com fallback para DM Sans, descrição e assinatura sobre fundo azul-marinho `#142449`. O laranja principal é `#f45c28`; os projetos mantêm seus fundos atuais, incluindo TwinPulse no azul escuro principal da paleta, chatbot verde e BeeThere creme.
 
-A prévia de rolagem começa após o zoom do retrato e a assinatura, retorna ao Hero e cancela com interação. Ela aceita acesso por #inicio e cliques em áreas neutras. Navegação, rolagem e movimento reduzido cancelam a prévia; âncoras de outras seções não a iniciam. No desktop acima de 1100 px e com pelo menos 500 px de altura, o laptop começa pequeno ao lado da descrição. Após a leitura, a seção fica fixa: ele cresce e permanece centralizado por um trecho adicional de rolagem antes de liberar o Trading Bot. O scroll para cima desfaz a expansão; telas menores e movimento reduzido mantêm a apresentação estática. O componente das criptomoedas controla o deslocamento com a rolagem e respeita a preferência por movimento reduzido.
+O CTA do Hero, os links do menu e o link de pulo descem até a seção em uma animação de 1,1 s com `power2.inOut` via ScrollToPlugin do GSAP, interrompível por rolagem do usuário; links diretos com `#seção` abrem já posicionados, e movimento reduzido substitui a animação por salto imediato. A prévia de rolagem começa após a assinatura, retorna ao Hero e cancela com interação. Movimento reduzido, âncoras e rolagem prévia impedem a prévia. A partir de 768 px, os cards dos projetos se sobrepõem durante a rolagem. Cards altos só se fixam quando a última linha chega à tela. No celular e com movimento reduzido, os cinco projetos seguem o fluxo vertical. Em telas de toque estreitas, a rolagem se alinha por proximidade ao início do card. O laptop permanece estático.
+
+A foto de equipe tem parallax; o retrato do Hero permanece fixo. Contribuições, tecnologias e conquistas entram em sequência. As seções alternam fundos escuros e claros: Hero em azul-marinho, projetos, conquistas e rodapé em preto; proof strip, Como trabalho e o encerramento em creme. As seções do `main` seguem o fluxo normal de rolagem, sem transições entre blocos. Conquistas mantém o visual e o conteúdo atuais, sem animações nas seções vizinhas; Como trabalho e o encerramento também ocupam no mínimo a altura da viewport. A frase “Eu pergunto, testo, construo e entrego.” revela a cor das letras conforme a rolagem, com o mesmo padrão de scrub de texto do Details.so. O contato usa ícones Lucide em vez de logos de aplicativos, e a marca d’água do rodapé acompanha a largura da linha inferior.
 
 ## Mídias
 
-As imagens exibidas mantêm os arquivos atuais, sem gerar versões otimizadas. A foto de Como trabalho é `CampusMobile_20260202-225.png`, exibida inteira na proporção original, sem recorte nem zoom. Os vídeos carregam sob demanda, após o botão de reprodução. O chatbot usa a demonstração editada.
+As fotografias exibidas partem dos originais locais: o retrato do Hero é o JPEG de 4000 × 2646 px em `public/`, a foto de fundo de “Como trabalho” mantém o JPEG de 6766 × 4386 px em `public/media/` como fallback e é servida em WebP de mesma resolução e qualidade 92 via `<picture>`, e a medalha mantém o JPEG original. O Hero usa a assinatura PNG original. Os demais WebP em `public/media/optimized/` são auxiliares, sem preload; a logo UFCG usa `ufcg.webp`. Os vídeos carregam sob demanda, após o botão de reprodução. O chatbot usa a demonstração editada.
 
 Originais privados de vídeo ficam fora de `public/` e do Git. O script `scripts/edit-chatbot.ps1` mantém o fluxo de edição existente; `scripts/optimize-media.py` é uma ferramenta histórica e não participa do build.
 
 ## Verificação
 
-A suíte cobre 320, 375, 768, 1024 e 1440 px, ausência de overflow, navegação por teclado, carregamento de recursos, hover, reprodução sob demanda, movimento reduzido, prévia do Hero, criptomoedas e transição TwinPulse/Trading Bot. Capturas e relatórios temporários ficam em `test-results/`.
+A suíte cobre 320, 375, 768, 1024 e 1440 px, ausência de overflow, navegação por teclado e por âncora, carregamento de recursos, hover, reprodução sob demanda, movimento reduzido, prévia do Hero, ausência de ilustrações de criptomoedas e empilhamento dos cards com laptop estático. Capturas e relatórios temporários ficam em `test-results/`.
 
 Na refatoração, capturas e estilos calculados da versão anterior são usados como referência local. Não atualizar expectativas visuais apenas para acomodar uma regressão. O histórico das intervenções está em `docs/ai-development.md`.
 

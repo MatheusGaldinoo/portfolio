@@ -1,16 +1,17 @@
-import { BeeThereProject } from '../components/BeeThereProject';
-import { projects } from '../content/pt-BR/projects';
+import type { CSSProperties } from 'react';
+import { beethere, projects } from '../content/pt-BR/projects';
 import { ProjectCard } from '../components/ProjectCard';
+
+const featuredProjects = [...projects, beethere];
+
 export function FeaturedProjects() {
   return (
-    <section id="projetos" className="featured-projects container" aria-labelledby="projects-title">
-      <header className="projects-heading">
-        <h2 id="projects-title" className="section-title">Projetos</h2>
-        <hr className="projects-divider" aria-hidden="true"/>
-      </header>
-      <div className="project-list">
-        {projects.map(project => <ProjectCard key={project.id} project={project}/>)}
-        <BeeThereProject/>
+    <section id="projetos" className="featured-projects" aria-labelledby="projetos-titulo">
+      <div className="container">
+        <h2 id="projetos-titulo" className="projects-heading">Projetos</h2>
+        <div className="project-list" style={{ '--project-count': featuredProjects.length } as CSSProperties}>
+          {featuredProjects.map(project => <ProjectCard key={project.id} project={project}/>)}
+        </div>
       </div>
     </section>
   );
